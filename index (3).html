@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כותב כמו תלמיד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--tz:1;--bg:#101317;--s1:#171b21;--s2:#1d222a;--ink:#e9ecef;--mute:#a0a8b2;--bd:#2d343e;--accent:#3dd6b0;--accent-ink:#06201a;--ok:#4ade80;--warn:#f5b04c;--bad:#f87171;--insb:#16352a;--delb:#442226}
+html[data-theme=light]{color-scheme:light;--bg:#f6f5f1;--s1:#ffffff;--s2:#f1f0ec;--ink:#1d2127;--mute:#565d66;--bd:#d6d3ca;--accent:#0f766e;--accent-ink:#ffffff;--ok:#17803d;--warn:#9a5900;--bad:#c0332f;--insb:#d8f0e2;--delb:#fbe0de}
+html.hc{--bg:#000;--s1:#000;--s2:#0a0a0a;--ink:#fff;--mute:#e6e6e6;--bd:#fff;--accent:#ffe600;--accent-ink:#000;--ok:#6dff9c;--warn:#ffd24d;--bad:#ff8a8a;--insb:#003d1f;--delb:#5a0000}
+html{font-size:calc(16px*var(--tz))}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.65 "Heebo","Rubik","Assistant","Segoe UI",Arial,sans-serif;padding:20px 16px 40px;overflow-x:hidden}
+main{max-width:1160px;margin:0 auto}
+a,.lnk{color:var(--accent)}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;z-index:100}
+.skip:focus{top:8px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-weight:700;font-size:1.3rem;flex:none}
+h1{font-size:1.45rem;margin:0;line-height:1.25;font-weight:700}
+.sub{color:var(--mute);margin:2px 0 0;font-size:.92rem;max-width:62ch}
+.tools{display:flex;gap:8px;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.steps{color:var(--mute);font-size:.95rem;margin:0 0 14px}
+.bento{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.bento{grid-template-columns:1fr}}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:18px;min-width:0}
+.card.wide{grid-column:1/-1}
+.box{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.field{min-width:0}
+label,.lbl{display:block;font-weight:500;margin-bottom:6px;font-size:.95rem}
+select,input[type=text],input[type=email],input[type=password],textarea{width:100%;font:inherit;color:var(--ink);background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html.hc :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #000}
+.paper{min-height:200px;line-height:1.7;resize:vertical;display:block}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;min-height:240px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:inherit;font-weight:500;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+button.sec{background:transparent;color:var(--ink);border-color:var(--bd)}
+button.sec:hover:not(:disabled){border-color:var(--accent)}
+button.primary{padding:12px 22px;font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.lnk{background:none;border:0;padding:0;text-decoration:underline;color:var(--accent);font-weight:400}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tabs button{padding:6px 14px}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.status{color:var(--mute);font-size:.92rem;margin-top:10px;overflow-wrap:anywhere}
+.msg{margin-top:10px;font-size:.95rem}.msg.ok{color:var(--ok)}.msg.warn{color:var(--warn)}
+details{margin-top:12px}details summary{cursor:pointer;font-weight:500}
+.hint{color:var(--mute);font-size:.88rem;margin:8px 0 0}
+[hidden]{display:none!important}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.gl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:.9rem}.gl b{font-size:1.45rem;font-weight:700}
+.bar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .6s ease}
+.bar i.lo{background:var(--ok)}.bar i.mid{background:var(--warn)}.bar i.hi{background:var(--bad)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.chip{border:1px solid var(--bd);border-radius:8px;padding:8px 12px}.chip b{display:block;font-size:1.05rem}.chip span{color:var(--mute);font-size:.82rem}
+ins{background:var(--insb);text-decoration:none;border-radius:3px;padding:0 2px}del{background:var(--delb);border-radius:3px;padding:0 2px}
+.legend{color:var(--mute);font-size:.9rem;margin-bottom:8px}
+mark{color:inherit;background:transparent;border-bottom:2px solid;border-radius:2px;padding:0 1px;cursor:pointer}
+.k-dash{border-color:#ff6b6b;background:rgba(255,107,107,.2)}.k-cl{border-color:#ffb454;background:rgba(255,180,84,.2)}.k-oc{border-color:#c77dff;background:rgba(199,125,255,.2)}.k-nb{border-color:#4dd0e1;background:rgba(77,208,225,.2)}.k-bl{border-color:#8bc34a;background:rgba(139,195,74,.2)}.k-fm{border-color:#90a4ae;background:rgba(144,164,174,.2)}.k-fo{border-color:#f48fb1;background:rgba(244,143,177,.2)}
+.lg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:.9rem}
+.hrow{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.hrow span{min-width:0;overflow-wrap:anywhere}.hrow button{padding:5px 12px;flex:none}
+.tg{display:flex;flex-wrap:wrap;gap:8px}.tg button{padding:6px 12px;font-size:.9rem}
+.tg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.scanwrap{position:relative;border-radius:8px;overflow:hidden}.scanwrap textarea{display:block}
+.scanwrap.on::after{content:"";position:absolute;inset-inline:0;top:-70px;height:70px;background:linear-gradient(to bottom,transparent,rgba(61,214,176,.28));border-bottom:2px solid var(--accent);pointer-events:none;animation:sweep 1.1s ease-in-out infinite}
+@keyframes sweep{from{top:-70px}to{top:100%}}
+#pop{position:fixed;z-index:50;max-width:min(320px,92vw);background:var(--s1);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#pop code{display:block;margin-top:8px;overflow-wrap:anywhere;color:var(--mute);font-size:.88rem}
+dialog{background:var(--s1);color:var(--ink);border:1px solid var(--bd);border-radius:12px;padding:18px;width:min(94vw,440px);max-height:90vh;overflow:auto}
+dialog.wide{width:min(94vw,720px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+#cv{display:block;margin:0 auto;max-width:100%;max-height:62vh;width:auto;height:auto;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fresh{animation:rise .35s ease both}
+.doc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.doc-h h2{margin:0;font-size:1.25rem}
+.doc h3{font-size:1.02rem;margin:18px 0 4px}.doc p,.doc li{margin:6px 0}.doc ul{padding-inline-start:20px}
+.doc table{width:100%;border-collapse:collapse;font-size:.9rem;display:block;overflow-x:auto}.doc th,.doc td{border:1px solid var(--bd);padding:6px 8px;text-align:start;vertical-align:top}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--bd);color:var(--mute);font-size:.92rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.req{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:400}.req input{width:auto;margin-top:5px;flex:none}
+#ck{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--s1);border-top:1px solid var(--bd);padding:14px 16px}
+.ck-in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.ck-in p{margin:2px 0 0;color:var(--mute);font-size:.92rem;max-width:70ch}.ck-btns{display:flex;flex-wrap:wrap;gap:8px}
+.row2{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}.row2 input{width:auto;margin-top:5px;flex:none}.row2 div{min-width:0}
+.fab{position:fixed;inset-inline-start:14px;bottom:14px;z-index:55;width:48px;height:48px;border-radius:50%;padding:0;display:grid;place-items:center}
+body.ck-open .fab{bottom:calc(var(--ckh,120px) + 14px)}
+#a11yP{position:fixed;inset-inline-start:14px;bottom:72px;z-index:56;width:min(92vw,300px);background:var(--s1);border:1px solid var(--accent);border-radius:12px;padding:14px}
+body.ck-open #a11yP{bottom:calc(var(--ckh,120px) + 72px)}
+#a11yP .ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#a11yP .ah b{font-size:1.05rem}
+#a11yP .ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}#a11yP button{padding:8px 10px;font-size:.92rem}
+#a11yP button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+html.lk a,html.lk .lnk,html.lk button.lnk{background:#ffec99!important;color:#000!important;text-decoration:underline!important;outline:2px solid #000}
+html.na *,html.na *::before,html.na *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--accent-d:#23a084}html[data-theme=light]{--accent-d:#0a5a54}html.hc{--accent-d:#8a7d00}
+.logo3d{width:52px;height:52px;perspective:320px;flex:none}
+.lgi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .14s ease-out}
+.ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.l1{transform:translateZ(8px);filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}.l2{transform:translateZ(14px);filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}.l3{transform:translateZ(22px)}
+@media (hover:none){.lgi{animation:sway 7s ease-in-out infinite}}
+@keyframes sway{0%,100%{transform:rotateY(-14deg) rotateX(6deg)}50%{transform:rotateY(14deg) rotateX(-4deg)}}
+button{box-shadow:0 3px 0 var(--accent-d);transition:transform .08s,box-shadow .08s}
+button.sec{box-shadow:0 2px 0 var(--bd)}
+button.lnk,.fab,.tabs button[aria-selected=false]{box-shadow:none}
+.tg button[aria-pressed=true],.tabs button[aria-selected=true]{box-shadow:0 2px 0 var(--accent-d)}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--accent-d)}
+button.sec:active:not(:disabled){box-shadow:0 0 0 var(--bd)}
+#outCard{position:relative;isolation:isolate}
+#outCard::before,#outCard::after{content:"";position:absolute;inset:0;border:1px solid var(--bd);border-radius:12px;background:var(--s1);z-index:-1}
+#outCard::before{transform:translate(7px,7px) rotate(.8deg)}
+#outCard::after{transform:translate(14px,13px) rotate(1.6deg);opacity:.6}
+@media (max-width:900px){#outCard::before,#outCard::after{display:none}}
+dialog[open]{animation:flipIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes flipIn{from{transform:perspective(900px) rotateX(-16deg) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+html.na .lgi,html.na dialog[open]{animation:none!important;transform:none!important}
+</style>
+</head>
+<body>
+<a class="skip" id="skipL" href="#main"></a>
+<main id="main" tabindex="-1">
+<header class="top">
+  <div class="brand"><div class="logo3d" id="logo3d" role="img" aria-label="לוגו כותב כמו תלמיד"><div class="lgi" id="lgi"><svg class="ly l0" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#15191f"/><rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#2d343e" stroke-width="4"/></svg><svg class="ly l1" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-6,-9)"><path d="M150 170H300Q370 170 370 240V290Q370 360 300 360" fill="none" stroke="#3dd6b0" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 360H250" fill="none" stroke="#3dd6b0" stroke-width="60"/><rect x="252" y="330" width="12" height="60" fill="#2bb08f"/></g></svg><svg class="ly l2" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-6,-9)"><path d="M250 330V390L136 360Z" fill="#f0d9b5"/><path d="M136 360L170 346V374Z" fill="#5b6570"/></g></svg><svg class="ly l3" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-6,-9)"><path d="M418 78Q423 108 453 113Q423 118 418 148Q413 118 383 113Q413 108 418 78Z" fill="#f0d9b5"/></g></svg></div></div><div><h1 id="t_title"></h1><p class="sub" id="t_sub"></p></div></div>
+  <div class="tools"><button class="sec" id="authBtn" type="button"></button><button class="sec" id="themeBtn" type="button"></button><div><label for="lang" id="t_lang" class="vh"></label><select id="lang"><option value="he">עברית</option><option value="en">English</option></select></div></div>
+</header>
+<p class="steps" id="t_steps"></p>
+
+<div class="bento">
+<section class="card" id="inCard" aria-label="input">
+  <div class="grid">
+    <div class="field"><label for="grade" id="t_grade"></label><select id="grade"></select><input type="text" id="gradeFree" hidden style="margin-top:8px"></div>
+    <div class="field"><label for="style" id="t_style"></label><select id="style"></select></div>
+  </div>
+  <div style="margin-top:14px"><label for="src" id="t_src"></label>
+    <div class="scanwrap" id="scanW"><textarea id="src" class="paper" aria-describedby="privHint"></textarea></div>
+    <p class="hint" id="privHint"></p></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="field"><label for="pn" id="t_pn"></label><input type="text" id="pn" maxlength="300"></div>
+    <div class="field"><label for="pnPos" id="t_pnp"></label><select id="pnPos"><option value="end" id="o_e"></option><option value="start" id="o_s"></option><option value="mid" id="o_m"></option></select></div>
+  </div>
+  <div class="box" id="tgBox" style="margin-top:12px" role="group" aria-labelledby="t_tg"><div class="lbl" id="t_tg"></div><div class="tg" id="tgRow"></div></div>
+  <div class="btns"><button id="runLocal" class="primary"></button><button id="quickBtn" class="sec"></button><button id="clear" class="sec"></button></div>
+  <div class="status" id="status" role="status"></div>
+  <details><summary id="t_keys"></summary><p class="hint" id="keysList"></p></details>
+</section>
+
+<section class="card" id="outCard" aria-label="output">
+  <div class="box" id="meterP" hidden>
+    <div class="gauges">
+      <div id="gB"><div class="gl"><span id="t_rb"></span><b id="vb">0%</b></div><div class="bar"><i id="fb"></i></div></div>
+      <div><div class="gl"><span id="t_ra"></span><b id="va">0%</b></div><div class="bar"><i id="fa"></i></div></div>
+      <div id="gF"><div class="gl"><span id="t_fd"></span><b id="vf">0%</b></div><div class="bar"><i id="ff"></i></div></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="hint" id="fdNote"></p>
+    <p class="hint" id="t_heur"></p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="sec" id="tab1" role="tab" aria-selected="true" aria-controls="pane1"></button>
+    <button class="sec" id="tab2" role="tab" aria-selected="false" aria-controls="pane2"></button>
+    <button class="sec" id="tab3" role="tab" aria-selected="false" aria-controls="pane3"></button>
+  </div>
+  <div id="pane1" role="tabpanel" aria-labelledby="tab1"><div id="out" class="out" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true"></div></div>
+  <div id="pane2" role="tabpanel" aria-labelledby="tab2" hidden><div class="legend" id="t_legend"></div><div id="diff" class="out"></div></div>
+  <div id="pane3" role="tabpanel" aria-labelledby="tab3" hidden><p class="hint" id="t_pop"></p><div class="lg" id="lg3"></div><div id="hl" class="out"></div></div>
+  <div class="btns"><button id="copy"></button><button id="openw" class="sec"></button><button id="cardBtn" class="sec" type="button"></button></div>
+  <div class="msg" id="check" aria-live="polite"></div>
+</section>
+
+<section class="card wide">
+  <details style="margin-top:0"><summary id="t_hist"></summary>
+    <label class="req" style="margin-top:10px"><input type="checkbox" id="histText"> <span id="histTextL"></span></label>
+    <div id="hist" style="margin-top:10px"></div>
+    <div class="btns"><button id="histClear" class="sec" type="button"></button></div>
+  </details>
+</section>
+</div>
+
+<footer class="foot">
+  <p style="margin:0" id="f_note"></p>
+  <nav aria-label="legal">
+    <button class="lnk" type="button" data-doc="terms" id="f_terms"></button>
+    <button class="lnk" type="button" data-doc="privacy" id="f_priv"></button>
+    <button class="lnk" type="button" data-doc="cookies" id="f_cook"></button>
+    <button class="lnk" type="button" data-doc="refund" id="f_ref"></button>
+    <button class="lnk" type="button" data-doc="a11y" id="f_a11y"></button>
+    <button class="lnk" type="button" id="f_ckset"></button>
+  </nav>
+</footer>
+</main>
+
+<div id="pop" role="dialog" hidden></div>
+
+<div id="ck" role="dialog" aria-modal="false" aria-labelledby="ckT" hidden>
+  <div class="ck-in"><div><b id="ckT"></b><p id="ckP"></p></div>
+  <div class="ck-btns"><button id="ckAll" type="button"></button><button id="ckNec" class="sec" type="button"></button><button id="ckSet" class="sec" type="button"></button></div></div>
+</div>
+
+<dialog id="ckD" aria-labelledby="ckDT">
+  <div class="doc-h"><h2 id="ckDT"></h2></div>
+  <div class="row2"><input type="checkbox" id="ckN" checked disabled aria-labelledby="ckNL"><div><b id="ckNL"></b><p class="hint" id="ckND"></p></div></div>
+  <div class="row2"><input type="checkbox" id="ckAn" aria-labelledby="ckAL"><div><b id="ckAL"></b><p class="hint" id="ckAD"></p></div></div>
+  <div class="btns"><button id="ckSave" type="button"></button><button id="ckClose" class="sec" type="button"></button></div>
+</dialog>
+
+<dialog id="docD" class="wide" aria-labelledby="docT">
+  <div class="doc-h"><h2 id="docT"></h2><button id="docX" class="sec" type="button"></button></div>
+  <p class="hint" id="docMeta"></p>
+  <div class="doc" id="docB"></div>
+</dialog>
+
+<dialog id="authD" aria-labelledby="authT">
+  <div class="doc-h"><h2 id="authT"></h2><button id="authX" class="sec" type="button"></button></div>
+  <div id="authForm">
+    <label class="req" for="authOk"><input type="checkbox" id="authOk"><span id="authCon"></span></label>
+    <div class="btns"><button id="authG" type="button" disabled></button></div>
+    <p class="hint" id="authOr"></p>
+    <div class="field"><label for="authEm" id="authEmL"></label><input type="email" id="authEm" autocomplete="email"></div>
+    <div class="field" style="margin-top:10px"><label for="authPw" id="authPwL"></label><input type="password" id="authPw" autocomplete="new-password" minlength="8"></div>
+    <div class="btns"><button id="authReg" type="button" disabled></button><button id="authIn" type="button" class="sec" disabled></button></div>
+    <p class="hint" id="authHint"></p>
+  </div>
+  <div id="authAcct" hidden>
+    <p id="authWho" style="margin:0"></p><p class="hint" id="authVer"></p>
+    <div class="btns"><button id="authResend" class="sec" type="button"></button><button id="authUndo" class="sec" type="button"></button></div>
+    <label class="req"><input type="checkbox" id="authOpt"><span id="authOptL"></span></label>
+    <div class="btns"><button id="authOut" class="sec" type="button"></button><button id="authDel" class="sec" type="button"></button></div>
+  </div>
+  <div class="status" id="authSt" role="status"></div>
+</dialog>
+
+<button class="fab" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yP"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5h14M12 8.5v5.5M8 21l4-7 4 7"/></svg></button>
+<div id="a11yP" role="dialog" aria-labelledby="a11yT" hidden>
+  <div class="ah"><b id="a11yT"></b><button class="sec" id="a11yX" type="button"></button></div>
+  <div class="ab">
+    <button type="button" id="a11yInc"></button><button type="button" id="a11yDec"></button>
+    <button type="button" id="a11yHc" aria-pressed="false"></button><button type="button" id="a11yLk" aria-pressed="false"></button>
+    <button type="button" id="a11yNa" aria-pressed="false"></button><button type="button" id="a11yRs" class="sec"></button>
+  </div>
+</div>
+
+<dialog id="shareD" aria-label="share"><div class="dlg">
+  <canvas id="cv" width="1080" height="1920" role="img"></canvas>
+  <div class="btns"><button id="dl" type="button"></button><button id="sh" class="sec" type="button"></button><button id="cpi" class="sec" type="button"></button><button id="closeD" class="sec" type="button"></button></div>
+  <div class="status" id="dst" role="status"></div>
+</div></dialog>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var L="he", TL="he", last="", T={};
+function detectLang(t){ var h=(t.match(/[\u05D0-\u05EA]/g)||[]).length,e=(t.match(/[A-Za-z]/g)||[]).length; return h===e?L:(h>e?"he":"en"); }
+var I18={
+he:{title:"כותב כמו תלמיד",sub:"מדביקים עבודה, סיכום או הודעה שנכתבו בעזרת AI, בוחרים כיתה וסגנון, ומקבלים ניסוח טבעי יותר. העובדות והמספרים נשארים כמו שהם.",lang:"שפה",grade:"כיתה",other:"אחר (הזנה חופשית)",gph:"למשל: כיתה ה׳, שנה א׳ באוניברסיטה",style:"סגנון",s1:"רגיל של כיתה",s2:"מהיר ויומיומי",s3:"עבודה מסודרת",src:"הטקסט המקורי",ph:"מדביקים כאן את הטקסט...",run:"שכתוב מיידי",ai:"שכתוב עמוק עם AI",clear:"נקה",api:"חיבור מפתח API (לשכתוב עמוק)",prov:"ספק",model:"מודל",key:"מפתח API",rem:"זכור את המפתח בדפדפן הזה",hint:"המפתח נשלח ישירות מהדפדפן לספק שבחרתם ולא עובר דרך שרת אחר. אל תשמרו אותו במחשב משותף.",tab1:"תוצאה",tab2:"מה השתנה",legend:"ירוק הוא מה שנוסף, אדום הוא מה שהוסר.",copy:"העתקה",openw:"פתח בחלון נפרד",empty:"התוצאה תופיע כאן.",need:"צריך להדביק טקסט קודם.",done:"בוצע",cl:"ביטויים שחוקים",sw:"החלפות מילים",sp:"פיצולי משפטים",dr:"פתיחות או סיומות הוסרו",ok:"כל המספרים מהמקור נשמרו ולא נוספו מספרים חדשים.",bad:"שימו לב, יש הבדל במספרים.",miss:" חסרים: ",added:" נוספו: ",review:" כדאי לעבור על הטקסט לפני שמגישים.",nokey:"חסר מפתח API. מזינים אותו תחת \"חיבור מפתח API\".",fail:"השכתוב נכשל: ",fb:" אפשר להשתמש בינתיים בשכתוב המיידי.",busy:"מעבד...",copied:"הועתק.",copyfail:"ההעתקה נכשלה, אפשר לסמן ולהעתיק ידנית.",popup:"הדפדפן חסם את החלון. מאשרים חלונות קופצים ומנסים שוב.",nodiff:"הטקסט ארוך מדי להשוואה מילה במילה.",winCopy:"העתקה",winPrint:"הדפסה",winSave:"שמירה כקובץ",nogr:["ז׳","ח׳","ט׳","י׳","י״א","י״ב"]},
+en:{title:"Write Like a Student",sub:"Paste an assignment, summary or message written with AI, pick a grade and style, and get wording that sounds more natural. Facts and numbers stay as they are.",lang:"Language",grade:"Grade",other:"Other (free text)",gph:"e.g. Grade 5, first year of college",style:"Style",s1:"Regular class writing",s2:"Quick and casual",s3:"Neat assignment",src:"Original text",ph:"Paste your text here...",run:"Rewrite now",ai:"Deep rewrite with AI",clear:"Clear",api:"Connect an API key (deep rewrite)",prov:"Provider",model:"Model",key:"API key",rem:"Remember the key in this browser",hint:"The key goes straight from your browser to the provider you pick, not through any other server. Don't save it on a shared computer.",tab1:"Result",tab2:"What changed",legend:"Green was added, red was removed.",copy:"Copy",openw:"Open in a separate window",empty:"The result will show up here.",need:"Paste some text first.",done:"Done",cl:"stock phrases",sw:"word swaps",sp:"sentence splits",dr:"openers or closers removed",ok:"All numbers from the original were kept and no new numbers were added.",bad:"Heads up, the numbers differ.",miss:" Missing: ",added:" Added: ",review:" Check the text before you hand it in.",nokey:"No API key. Enter it under \"Connect an API key\".",fail:"The rewrite failed: ",fb:" You can use the instant rewrite meanwhile.",busy:"Working...",copied:"Copied.",copyfail:"Copy failed, select the text and copy it by hand.",popup:"The browser blocked the window. Allow pop-ups and try again.",nodiff:"The text is too long for a word-by-word comparison.",winCopy:"Copy",winPrint:"Print",winSave:"Save as file",nogr:["Grade 7","Grade 8","Grade 9","Grade 10","Grade 11","Grade 12"]}
+};
+Object.assign(I18.he,{w:"מילים (מקור | תוצאה)",c:"תווים (מקור | תוצאה)",removed:"סימני AI שהוסרו",rb:"סיכון AI לפני הניקוי",ra:"סיכון AI אחרי הניקוי",heur:"זה אומדן לפי סימנים בטקסט, לא תוצאה של גלאי AI אמיתי.",tab3:"מה זוהה",nohits:"לא זוהו סימנים בטקסט המקורי.",hist:"ניסיונות אחרונים",histClear:"מחק היסטוריה",restore:"שחזור",noh:"עדיין אין ניסיונות שמורים. הם נשמרים רק בדפדפן הזה.",toLight:"מצב בהיר",toDark:"מצב כהה",kl:{dash:"מקף ארוך",cl:"ביטוי שחוק",oc:"פתיחה או סגירה גנרית",nb:"תבנית ״לא X אלא Y״",bl:"רשימת בולטים אחידה",fm:"עיצוב כבד",fo:"מילה רשמית מדי"}});
+Object.assign(I18.en,{w:"Words (original | result)",c:"Characters (original | result)",removed:"AI signs removed",rb:"AI risk before cleaning",ra:"AI risk after cleaning",heur:"This is an estimate based on signs in the text, not a real AI detector result.",tab3:"What was found",nohits:"No signs found in the original text.",hist:"Recent attempts",histClear:"Clear history",restore:"Restore",noh:"No saved attempts yet. They stay in this browser only.",toLight:"Light mode",toDark:"Dark mode",kl:{dash:"Long dash",cl:"Stock phrase",oc:"Generic opener or closer",nb:"“Not X but Y” pattern",bl:"Uniform bullet list",fm:"Heavy formatting",fo:"Too-formal word"}});
+Object.assign(I18.he,{s1:"כתיבה טבעית שלי",s2:"עבודה לבית ספר",s3:"סיכום קצר",card:"כרטיס לפני/אחרי לשיתוף",cardTitle:"לפני ואחרי",dl:"הורדת תמונה",sh:"שיתוף",cpi:"העתקת תמונה",close:"סגירה",cardBefore:"לפני",cardAfter:"אחרי",cardDrop:"ירידה של {n} נקודות אחוז",cardSigns:"סימני AI שהוסרו",cardWords:"מילים",cardNote:"אומדן לפי סימנים בטקסט, לא גלאי AI אמיתי",noCard:"קודם צריך תוצאה.",noShare:"השיתוף הישיר לא נתמך כאן, אפשר להוריד את התמונה.",imgCopied:"התמונה הועתקה.",imgFail:"ההעתקה נכשלה, אפשר להוריד את התמונה.",sumNote:"הסיכום המקומי גס: נשארים המשפט הראשון בכל פסקה ומשפטים עם מספרים ושמות. לסיכום טוב יותר אפשר להשתמש בשכתוב עמוק.",dd:"משפטים כפולים או מיותרים הוסרו",mg:"שילובי משפטים"});
+Object.assign(I18.en,{s1:"My natural writing",s2:"School assignment",s3:"Short summary",card:"Before/after share card",cardTitle:"Before and after",dl:"Download image",sh:"Share",cpi:"Copy image",close:"Close",cardBefore:"Before",cardAfter:"After",cardDrop:"Down {n} percentage points",cardSigns:"AI signs removed",cardWords:"Words",cardNote:"An estimate based on signs in the text, not a real AI detector",noCard:"You need a result first.",noShare:"Direct sharing isn’t supported here, you can download the image.",imgCopied:"Image copied.",imgFail:"Copy failed, you can download the image.",sumNote:"The local summary is rough: it keeps the first sentence of each paragraph and any sentence with numbers or names. For a better summary use the deep rewrite.",dd:"duplicate or filler sentences removed",mg:"sentence merges"});
+Object.assign(I18.he,{s1:"רגוע לכיתה",s2:"אנושי חזק",s3:"דקה לפני הגשה",pn:"נגיעה אישית קצרה (אופציונלי)",pnph:"משפט או הערה משלך, למשל: לדעתי זה נכון במיוחד אצלנו בכיתה.",pnp:"איפה להוסיף",pe:"בסוף",ps:"בהתחלה",pm:"אחרי הפסקה הראשונה",fd:"נאמנות לעובדות",fdNote:"מספרים שנשמרו: {a} מתוך {b}. מספרים חדשים: {c}. מונחי מפתח שנשמרו: {d}%.",scanning:"סורק את הטקסט...",popHint:"לחצו על סימון כדי לראות מה הוא ולמה הוסר.",keysT:"קיצורי מקלדת",keys:"Ctrl+Enter שכתוב מיידי | Ctrl+Shift+Enter ניקוי מהיר | Alt+C העתקה | Alt+O חלון נפרד | Alt+S כרטיס שיתוף | Alt+1/2/3 מעבר בין לשוניות | Alt+D מצב כהה או בהיר | Esc סגירת הסבר",cardFid:"נאמנות לעובדות",
+ex:{dash:{t:"מקף ארוך (—)",d:"מקף ארוך הוא סימן קלאסי לטקסט שנכתב במודל שפה. הוחלף בפסיק או בנקודה, בלי לשנות את המשמעות."},cl:{t:"ביטוי שחוק",d:"ביטויים כמו ״בעולם המודרני״ או ״חשוב להדגיש״ חוזרים הרבה בטקסטים של AI ולא מוסיפים מידע. הם הוסרו או קוצרו."},oc:{t:"פתיחה או סגירה גנרית",d:"משפטי פתיחה וסיכום כלליים כמו ״לסיכום״ או ״אשמח לעזור״ נשמעים רובוטיים ולא מוסיפים עובדות. הם הוסרו כשלא הוסיפו מידע חדש."},nb:{t:"תבנית ״לא X אלא Y״",d:"תבנית מנוגדת שחוזרת הרבה בטקסטים של AI. היא נוסחה מחדש כמשפט ישיר, בלי לשנות את הטענה."},bl:{t:"רשימת בולטים אחידה",d:"בולטים סימטריים עם הדגשה ונקודתיים נראים כמו פלט מוכן. הם הפכו לפסקה רציפה."},fm:{t:"עיצוב כבד",d:"כותרות והדגשות מוכנות מראש נראות כמו פלט של מודל. העיצוב הוסר."},fo:{t:"מילה רשמית מדי",d:"מילה גבוהה או מסורבלת שתלמיד לא היה בוחר. היא הוחלפה בנוסח יומיומי עם אותה משמעות."}}});
+Object.assign(I18.en,{s1:"Calm for class",s2:"Strong human",s3:"One minute before submitting",pn:"Short personal touch (optional)",pnph:"A sentence or note of your own, e.g. I think this is especially true at our school.",pnp:"Where to add it",pe:"At the end",ps:"At the start",pm:"After the first paragraph",fd:"Fact fidelity",fdNote:"Numbers kept: {a} of {b}. New numbers: {c}. Key terms kept: {d}%.",scanning:"Scanning the text...",popHint:"Click a highlight to see what it is and why it was removed.",keysT:"Keyboard shortcuts",keys:"Ctrl+Enter instant rewrite | Ctrl+Shift+Enter quick clean | Alt+C copy | Alt+O separate window | Alt+S share card | Alt+1/2/3 switch tabs | Alt+D dark or light | Esc close explanation",cardFid:"Fact fidelity",
+ex:{dash:{t:"Long dash (—)",d:"The long dash is a classic sign of text written by a language model. It was replaced with a comma or period without changing the meaning."},cl:{t:"Stock phrase",d:"Phrases like “in today’s fast-paced world” or “it is important to emphasize” show up constantly in AI text and add no information. They were removed or shortened."},oc:{t:"Generic opener or closer",d:"General openers and wrap-ups like “in conclusion” or “let me know if you have questions” sound robotic and add no facts. They were removed when they added nothing new."},nb:{t:"“Not X but Y” pattern",d:"A contrast pattern that repeats a lot in AI text. It was reworded as a direct sentence without changing the claim."},bl:{t:"Uniform bullet list",d:"Symmetric bullets with bold labels and colons look like ready-made output. They were turned into running text."},fm:{t:"Heavy formatting",d:"Pre-made headings and bold text look like model output. The formatting was removed."},fo:{t:"Too-formal word",d:"A lofty or clunky word a student wouldn’t pick. It was swapped for everyday wording with the same meaning."}}});
+Object.assign(I18.he,{mClean:"ניקוי טקסט",mSolve:"פתרון עבודה / שאלה",qsrc:"השאלה או המשימה מהמורה",qph:"מדביקים כאן את השאלה, המשימה או ההנחיה שקיבלתם...",bgL:"חומר רקע (אופציונלי)",bgph:"טקסט מהספר, ממה שלמדתם או מהמורה. אם מדביקים כאן חומר, התשובה תתבסס רק עליו.",detL:"רמת פירוט",dsh:"קצר",dreg:"רגיל לעבודה",ddet:"מפורט",runSolve:"פתרון מיידי",aiSolve:"פתרון עמוק עם AI",intentT:"מה הכוונה בשאלה",chkT:"בדיקה מהירה לפני הגשה",ans:"תשובה",needQ:"צריך להדביק שאלה או משימה קודם.",partOk:"נענה",partMiss:"ייתכן שחסר, כדאי לבדוק",phNote:"יש {n} מקומות שסומנו להשלמה מהחומר של הכיתה.",countNote:"ביקשו {n} פריטים. כדאי לוודא שיש {n} בתשובה.",numNote:"מספרים שלא מופיעים בשאלה או בחומר: ",nameNote:"שמות שלא מופיעים בשאלה או בחומר: ",noBgNote:"התשובה נכתבה בלי חומר רקע. כדאי לבדוק אותה מול מה שלמדתם בכיתה.",missNote:"כדאי להשלים מהחומר: ",tellsNote:"נשארו {n} סימנים שכדאי לנסח מחדש בעצמכם.",tellsOk:"לא נמצאו סימני AI בתשובה.",sumOk:"כל חלקי השאלה נענו.",sumMiss:"חסרה תשובה ב-{n} חלקים.",verify:" יש {n} נקודות לבדיקה מול החומר.",solveLocal:"הפתרון המיידי נבנה רק ממשפטים מהחומר שהדבקתם, בלי תוספות.",noBgLocal:"בלי חומר רקע ובלי מפתח API אי אפשר לכתוב תשובה אמיתית. הכנתי שלד שמראה מה צריך להשלים. אפשר להדביק חומר רקע או לחבר מפתח API.",fixing:"בודק ומתקן...",fixMiss:"החזר את המספרים שחסרים: {x}",fixExtra:"הסר מספרים שלא מופיעים במקור: {x}",shortNote:"הטקסט קצר, ולכן האומדן פחות מדויק.",w2:"מילים בתשובה",c2:"תווים",pts:"נקודות לבדיקה"});
+Object.assign(I18.en,{mClean:"Clean text",mSolve:"Solve assignment / question",qsrc:"The teacher’s question or task",qph:"Paste the question, task or instructions you got...",bgL:"Background material (optional)",bgph:"Text from the book, from class or from the teacher. If you paste material here, the answer will rely only on it.",detL:"Level of detail",dsh:"Short",dreg:"Regular for an assignment",ddet:"Detailed",runSolve:"Solve now",aiSolve:"Deep solve with AI",intentT:"What the question means",chkT:"Quick check before submitting",ans:"Answer",needQ:"Paste a question or task first.",partOk:"answered",partMiss:"might be missing, worth checking",phNote:"{n} spots are marked to fill in from your class material.",countNote:"It asks for {n} items. Make sure the answer has {n}.",numNote:"Numbers that aren’t in the question or the material: ",nameNote:"Names that aren’t in the question or the material: ",noBgNote:"The answer was written without background material. Check it against what you learned in class.",missNote:"Worth filling in from your material: ",tellsNote:"{n} signs are left that you may want to reword yourself.",tellsOk:"No AI signs found in the answer.",sumOk:"All parts of the question were answered.",sumMiss:"{n} parts are missing an answer.",verify:" {n} points to check against the material.",solveLocal:"The instant solution was built only from sentences in the material you pasted, with nothing added.",noBgLocal:"Without background material and without an API key I can’t write a real answer. I made an outline showing what to fill in. You can paste material or connect an API key.",fixing:"Checking and fixing...",fixMiss:"restore the missing numbers: {x}",fixExtra:"remove numbers that aren’t in the source: {x}",shortNote:"The text is short, so the estimate is less accurate.",w2:"Words in the answer",c2:"Characters",pts:"Points to check"});
+Object.assign(I18.he,{mClean:"ניקוי טקסט מ-AI",mSolve:"כתיבת עבודה מלאה",style:"רמת אנושיות / סגנון אישי",s1:"נקי ומסודר",s2:"טבעי של כיתה",s3:"חופשי ויומיומי",detL:"אורך העבודה",dsh:"קצר (כ-150 מילים)",dreg:"בינוני (כ-350 מילים)",ddet:"עבודה מורחבת (700+ מילים)",steps:"1. בוחרים כיתה ורמת אנושיות   2. מדביקים טקסט   3. בוחרים מה לנקות ולוחצים",lenNote:"הפלט קצר מהיעד: {a} מילים מתוך כ-{b}. כנראה אין מספיק חומר רקע. אפשר להדביק עוד חומר או להשתמש בשכתוב עמוק עם AI.",fixLen:"האריכו לכ-{n} מילים על ידי פיתוח הרעיונות שכבר קיימים והחומר, בלי להוסיף עובדות חדשות",cardTag:"מנקה סימני AI מהטקסט ושומר על העובדות",cardTitleS:"העבודה שלי, בדוקה",cardPts:"נקודות לבדיקה"});
+Object.assign(I18.en,{mClean:"Clean AI text",mSolve:"Write a full assignment",style:"Humanness / personal style",s1:"Clean and tidy",s2:"Natural class voice",s3:"Free and everyday",detL:"Assignment length",dsh:"Short (about 150 words)",dreg:"Medium (about 350 words)",ddet:"Extended (700+ words)",steps:"1. Pick a grade and style   2. Paste your text   3. Pick what to clean and press the button",lenNote:"The output is shorter than the target: {a} words out of about {b}. There probably isn’t enough background material. Paste more material or use the deep rewrite with AI.",fixLen:"lengthen to about {n} words by developing the existing ideas and the material, without adding new facts",cardTag:"Cleans AI signs from text and keeps the facts",cardTitleS:"My answer, checked",cardPts:"Points to check"});
+Object.assign(I18.he,{tg:"מה לנקות (לחיצה מפעילה או מכבה)",tgDash:"מקפים ארוכים",tgCl:"קלישאות ופתיחות",tgSw:"החלפת מילים רשמיות",tgSp:"פיצול משפטים ארוכים",tgPu:"פיסוק מוגזם",tgSpc:"רווחים וכפילויות",tgFm:"עיצוב ואימוג'ים",tgAll:"הכול / כלום",tgDashD:"מחליף מקף ארוך וחצי-ארוך בפסיק או בנקודה",tgClD:"מסיר פתיחות, סיומות וביטויי מילוי שחוקים",tgSwD:"מחליף מילים גבוהות, מליציות או רשמיות מדי (כמו מהותי, לפיכך, פלטפורמות) בעברית פשוטה ויומיומית",tgSpD:"שובר משפטים ארוכים ומסורבלים",tgPuD:"מפחית סימני קריאה, מחליף נקודה-פסיק וגרשיים חכמים ומאחד סימנים כפולים",tgSpcD:"מנקה רווחים, תווים נסתרים, מילים ומשפטים כפולים",tgFmD:"מסיר מרקדאון, אימוג'ים, קישורים ומספרי מקורות כמו [1]",quick:"ניקוי מהיר",fx:"תיקוני עיצוב ופיסוק"});
+Object.assign(I18.en,{tg:"What to clean (click to turn on or off)",tgDash:"Long dashes",tgCl:"Clichés and openers",tgSw:"Formal word swaps",tgSp:"Split long sentences",tgPu:"Over-the-top punctuation",tgSpc:"Spaces and duplicates",tgFm:"Formatting and emoji",tgAll:"All / none",tgDashD:"Replaces long and medium dashes with a comma or period",tgClD:"Removes stock openers, closers and filler phrases",tgSwD:"Swaps lofty words and robotic connectors for everyday wording",tgSpD:"Breaks up long, clunky sentences",tgPuD:"Reduces exclamation marks, swaps semicolons and smart quotes, merges doubled marks",tgSpcD:"Cleans extra spaces, hidden characters, repeated words and sentences",tgFmD:"Removes markdown, emoji, links and source markers like [1]",quick:"Quick clean",fx:"formatting and punctuation fixes"});
+Object.assign(I18.he,{residOk:"בדיקה סופית: לא נשארו סימנים.",residBad:"בדיקה סופית: נשארו {n} סימנים שכדאי לבדוק ידנית."});
+Object.assign(I18.en,{residOk:"Final check: no signs left.",residBad:"Final check: {n} signs left to review by hand."});
+Object.assign(I18.he,{sub:"מדביקים טקסט, בוחרים כיתה, ומקבלים אותו נקי ופשוט יותר. עובדות ומספרים נשארים כמו שהם.",steps:"1. בוחרים כיתה   2. מדביקים טקסט   3. בוחרים מה לנקות ולוחצים",empty:"פה תופיע התוצאה.",need:"אין פה טקסט עדיין. תדביקו משהו ונתחיל.",run:"נקו את הטקסט",ph:"תדביקו כאן את הטקסט...",scanning:"בודקים את הטקסט...",noh:"עוד אין ניסיונות. הם נשמרים רק בדפדפן הזה.",noText:"הטקסט לא נשמר",skip:"דלג לתוכן",ckT:"קוקיז ופרטיות",ckP:"אנחנו משתמשים באחסון הכרחי כדי שהאתר יעבוד ויזכור את ההעדפות שלך. מדידת שימוש (אנליטיקס) תופעל רק אם תאשר/י. הטקסטים שלך לא נשמרים וגם לא נמדדים.",ckAll:"אישור הכול",ckNec:"הכרחיים בלבד",ckSet:"הגדרות קוקיז",ckDT:"הגדרות קוקיז",ckNL:"הכרחיים (תמיד פעילים)",ckND:"מאפשרים לאתר לעבוד: זכירת בחירת הקוקיז, העדפות תצוגה, נגישות והגדרות ניקוי.",ckAL:"אנליטיקס ומדידה",ckAD:"מדידה מצרפית של שימוש באתר כדי לשפר אותו. לא נטענת עד שתאשר/י.",ckSave:"שמירת בחירה",fTerms:"תנאי שימוש",fPriv:"מדיניות פרטיות",fCook:"מדיניות קוקיז",fRef:"ביטולים והחזרות",fA11y:"הצהרת נגישות",fCkset:"הגדרות קוקיז",fNote:"הטקסטים שלך לא נשמרים באף מסד נתונים. הכול קורה בדפדפן שלך.",privHint:"הטקסט לא נשלח לשרת ולא נשמר. הוא מעובד בדפדפן ונמחק כשסוגרים את הדף.",histText:"לשמור את הטקסטים גם במכשיר הזה (לא נשלח לשום מקום)",docMeta:"עודכן לאחרונה: {d}. זו טיוטת טקסט לשימוש האתר ואינה ייעוץ משפטי. מומלץ לעבור עליה עם עורך דין לפני שימוש מסחרי.",a11yT:"נגישות",a11yInc:"הגדלת טקסט",a11yDec:"הקטנת טקסט",a11yHc:"ניגודיות גבוהה",a11yLk:"הדגשת קישורים",a11yNa:"עצירת אנימציות",a11yRs:"איפוס",authBtn:"כניסה / הרשמה",authT:"כניסה והרשמה",authC0:"קראתי ואני מאשר/ת את ",authAnd:" ו",authG:"כניסה עם Google",authOr:"או עם אימייל וסיסמה. בהרשמה נשלח מייל אימות.",authEm:"אימייל",authPw:"סיסמה (לפחות 8 תווים)",authReg:"הרשמה",authIn:"כניסה",authHint:"נאסוף רק אימייל, שם תצוגה ופרטי חשבון בסיסיים. הטקסטים שלך לא נשמרים.",authNoCfg:"החיבור לחשבונות עוד לא הוגדר באתר הזה.",authNeedOk:"צריך לאשר את התנאים כדי להמשיך.",authSent:"שלחנו מייל אימות. כדאי לבדוק גם בספאם.",authWelcome:"התחברת. ברוכים הבאים.",authE1:"האימייל הזה כבר רשום. אפשר להתחבר.",authE2:"הסיסמה צריכה להיות באורך 8 תווים לפחות, והאימייל תקין.",authE3:"האימייל או הסיסמה לא נכונים.",authE4:"כדי למחוק צריך להתחבר מחדש ואז לנסות שוב.",authE5:"הדפדפן חסם את חלון ההתחברות. אפשר לאשר חלונות קופצים.",authErr:"משהו השתבש, נסו שוב.",authVerOk:"האימייל מאומת.",authVerNo:"האימייל עוד לא אומת. בדקו את תיבת המייל.",authResend:"שליחה חוזרת של מייל אימות",authUndo:"לא אני: ביטול ההרשמה ומחיקת החשבון",authOut:"יציאה",authDel:"מחיקת החשבון והנתונים",authOpt:"לא לשלוח לי מיילים מעבר להכרחיים (כמו אימות)",authConfirm:"למחוק את החשבון והנתונים? אי אפשר לבטל.",authDeleted:"החשבון נמחק.",authSaved:"נשמר."});
+Object.assign(I18.en,{sub:"Paste text, pick a grade, and get it cleaner and simpler. Facts and numbers stay as they are.",steps:"1. Pick a grade   2. Paste text   3. Pick what to clean and press the button",empty:"The result will show up here.",need:"No text yet. Paste something and we'll start.",run:"Clean the text",scanning:"Checking the text...",noh:"No attempts yet. They stay in this browser only.",noText:"text not saved",skip:"Skip to content",ckT:"Cookies and privacy",ckP:"We use necessary storage so the site works and remembers your preferences. Usage analytics only run if you allow them. Your texts are neither saved nor measured.",ckAll:"Accept all",ckNec:"Necessary only",ckSet:"Cookie settings",ckDT:"Cookie settings",ckNL:"Necessary (always on)",ckND:"Lets the site work: your cookie choice, display, accessibility and cleaning settings.",ckAL:"Analytics and measurement",ckAD:"Aggregate usage measurement to improve the site. Not loaded until you allow it.",ckSave:"Save choice",fTerms:"Terms of use",fPriv:"Privacy policy",fCook:"Cookie policy",fRef:"Cancellations and refunds",fA11y:"Accessibility statement",fCkset:"Cookie settings",fNote:"Your texts aren't saved in any database. Everything happens in your browser.",privHint:"Your text isn't sent to a server and isn't saved. It's processed in your browser and cleared when you close the page.",histText:"Also keep the texts on this device (never sent anywhere)",docMeta:"Last updated: {d}. Legal documents are in Hebrew only. This is draft text for the site, not legal advice; have a lawyer review it before commercial use.",a11yT:"Accessibility",a11yInc:"Larger text",a11yDec:"Smaller text",a11yHc:"High contrast",a11yLk:"Highlight links",a11yNa:"Stop animations",a11yRs:"Reset",authBtn:"Sign in / Sign up",authT:"Sign in and sign up",authC0:"I have read and accept the ",authAnd:" and the ",authG:"Continue with Google",authOr:"Or with email and password. Signing up sends a verification email.",authEm:"Email",authPw:"Password (8 characters or more)",authReg:"Sign up",authIn:"Sign in",authHint:"We only collect email, display name and basic account details. Your texts aren't saved.",authNoCfg:"Accounts aren't set up on this site yet.",authNeedOk:"You need to accept the terms to continue.",authSent:"We sent a verification email. Check spam too.",authWelcome:"You're signed in. Welcome.",authE1:"That email is already registered. You can sign in.",authE2:"The password needs 8 characters or more, and the email must be valid.",authE3:"The email or password is wrong.",authE4:"To delete, sign in again and retry.",authE5:"The browser blocked the sign-in window. Allow pop-ups.",authErr:"Something went wrong, try again.",authVerOk:"Email verified.",authVerNo:"Email not verified yet. Check your inbox.",authResend:"Resend verification email",authUndo:"Not me: cancel signup and delete the account",authOut:"Sign out",authDel:"Delete account and data",authOpt:"Don't send me emails beyond the necessary ones (like verification)",authConfirm:"Delete the account and data? This can't be undone.",authDeleted:"Account deleted.",authSaved:"Saved."});
+var MAXW={7:13,8:15,9:17,10:19,11:22,12:25};
+var STYLES={"1":{lvl:2,k:1.1},"2":{lvl:3,k:.85,strong:true},"3":{lvl:4,k:.7,strong:true,casual:true}};
+
+/* ---------- כללים לפי שפה ---------- */
+var HB="(?<![א-ת])",HE="(?![א-ת])";
+var R={
+he:{
+ cl:[/(?:בעולם|בעידן|בתקופה) המודרני(?:ת)?(?: של ימינו)?,?\s*/g,/בעולם של היום,?\s*/g,/חשוב (?:מאוד )?(?:להדגיש|לציין|לזכור|להבין|להבהיר)\s*(?:ש|כי\s*)?/g,/(?:יש|כדאי) (?:לציין|להדגיש|לשים לב)\s*(?:ש|כי\s*)?/g,/כפי שניתן לראות,?\s*/g,/אין ספק ש/g,/ללא ספק,?\s*/g,/לסיכום(?: הדברים)?,?\s*|לסיכומו של דבר,?\s*|סיכומו של דבר,?\s*/g,/לכל מטבע יש שני צדדים[,.]?\s*/g],
+ closer:/(אשמח|שמח לעזור|אם תרצ[הו]|אם תרצי|מקווה שזה|מקווה שעזרתי|הבחירה בידיים|הבחירה בידך|אל תהססו|אל תהסס|בהצלחה|לכל שאלה נוספת|רוצה שאמשיך)/,
+ opener:/^(בהחלט|בוודאי|כמובן|בשמחה|ודאי|הנה)[!,.:]?\s*(?:הנה[^.!?]*[:.!]\s*)?/,
+ sw:[["בנוסף לכך,?","וגם",2,99],["בנוסף,?","וגם",2,99],["כמו כן,?","וגם",2,99],["יתר על כן,?","ויותר מזה,",2,99],["יתרה מזאת,?","ויותר מזה,",2,99],["לפיכך,?","אז",2,99],["על כן,?","אז",2,99],["לאור זאת,?","בגלל זה",2,99],["אולם","אבל",2,99],["ברם","אבל",2,99],["עם זאת,?","אבל",2,99],["יחד עם זאת,?","אבל",2,99],["לעומת זאת,?","מצד שני,",3,12],["הינו","הוא",1,99],["הינה","היא",1,99],["הינם","הם",1,99],["הינן","הן",1,99],["ישנם","יש",1,99],["ישנן","יש",1,99],["ישנה","יש",1,99],["ישנו","יש",1,99],["ניתן","אפשר",1,99],["באמצעות","בעזרת",2,99],["במהלך","בזמן",2,99],["אשר","ש",2,99],["לצורך","בשביל",2,99],["בשל","בגלל",2,99],["על מנת","כדי",1,99],["בעקבות","אחרי",3,10],["לאחר מכן","אחר כך",2,99],["לאחר","אחרי",3,10],["ראשית,?","קודם כל,",2,99],["שנית,?","אחר כך,",2,99],["לבסוף,?","ובסוף,",3,10],["כאמור,?","כמו שאמרנו,",2,99],["מהווה","זה",3,9],["מהווים","הם",3,9],["רבות","הרבה",3,10],["מספר רב של","הרבה",2,99]],
+ conj:/^(ו|אבל|אז|כי|ש|בגלל|ולכן|למרות|אם|כש)/
+},
+en:{
+ cl:[/in today(?:'|’)s (?:fast-paced |modern |digital )?(?:world|society|age),?\s*/gi,/in (?:the )?modern (?:world|era|age),?\s*/gi,/it is (?:important|worth|crucial|essential) to (?:emphasize|note|mention|remember|highlight|understand)(?: that)?\s*/gi,/it(?:'|’)s (?:important|worth) to (?:note|emphasize|mention|remember)(?: that)?\s*/gi,/(?:in conclusion|to sum up|to summari[sz]e|in summary),?\s*/gi,/needless to say,?\s*/gi,/it goes without saying that\s*/gi,/every coin has two sides[,.]?\s*/gi],
+ closer:/(let me know|feel free|hope this helps|happy to help|if you have any (?:other |further )?questions|don(?:'|’)t hesitate|good luck)/i,
+ opener:/^(certainly|sure|absolutely|of course)[!,.:]?\s*(?:here(?:'|’)s[^.!?:]*[:.!]\s*)?/i,
+ sw:[["furthermore,?","also,",2,99],["moreover,?","also,",2,99],["additionally,?","also,",2,99],["in addition,?","also,",2,99],["however,?","but",2,99],["therefore,?","so",2,99],["thus,?","so",2,99],["consequently,?","so",2,99],["utili[sz]e","use",2,99],["utili[sz]es","uses",2,99],["utili[sz]ing","using",2,99],["utili[sz]ed","used",2,99],["in order to","to",1,99],["a variety of","many",2,99],["numerous","many",2,99],["demonstrates","shows",2,99],["demonstrate","show",2,99],["subsequently","then",2,99],["commence","start",2,99],["individuals","people",2,99],["assist","help",2,99],["obtain","get",2,99],["prior to","before",2,99],["due to the fact that","because",1,99],["is able to","can",2,99],["a wide range of","lots of",3,99],["in addition to","besides",3,99]],
+ conj:/^(and|but|so|because|which|while|although|since|then)$/i
+}};
+R.he.cl.push(/בסיכום,?\s*/g,/אם נסכם,?\s*/g,/באופן כללי,?\s*/g,/ככלל,?\s*/g);
+R.en.cl.push(/ultimately,\s*/gi,/all in all,\s*/gi,/in the final analysis,\s*/gi,/when all is said and done,\s*/gi);
+R.he.sum=/^(לסיכום|בסיכום|אם נסכם|לסיכומו של דבר|סיכומו של דבר|בסופו של דבר|בסופו של יום)/;
+R.en.sum=/^(in conclusion|to sum up|to summari[sz]e|in summary|all in all|ultimately|in the end|at the end of the day)\b/i;
+R.he.conj=/^(ו(?=גם|הוא|היא|הם|הן|זה|זו)|אבל|אז|אך|לכן|ולכן)/;
+R.en.conj=/^(and|but|so|yet|then)$/i;
+R.he.sw.push(["מגוון רחב של","הרבה",2,99],["במידה רבה","הרבה",2,99],["הלכה למעשה","בפועל",2,99],["לרוב","בדרך כלל",2,99],["כיום","היום",2,99],["אינו","לא",2,10],["אינה","לא",2,10],["אינם","לא",2,10],["אינן","לא",2,10],["טרם","עוד לא",2,10],["מהותי","חשוב",2,99],["קריטי","חשוב מאוד",3,99]);
+R.en.sw.push(["crucial","important",2,99],["pivotal","important",2,99],["delves into","looks at",2,99],["delve into","look at",2,99],["leverages","uses",2,99],["leveraging","using",2,99],["leverage","use",2,99],["facilitates","helps",2,99],["facilitate","help",2,99],["enhances","improves",2,99],["enhance","improve",2,99],["myriad","many",2,99],["a plethora of","lots of",2,99],["multifaceted","complex",2,99],["in the realm of","in",2,99],["comprehensive","full",3,99],["robust","strong",3,99],["seamless","smooth",3,99]);
+R.he.cl.push(/(?:בוא|הבה) נצלול(?: לעומק)?,?\s*/g);
+R.en.cl.push(/let(?:'|’)s dive (?:in|deeper)[,.:!]?\s*/gi);
+R.he.sw.push(["מרבית","רוב",4,99],["לעיתים קרובות","הרבה פעמים",4,99],["בקרב","אצל",4,99],["כלומר","זאת אומרת",4,99],["דהיינו","זאת אומרת",4,99],["מעוניינים","רוצים",4,99]);
+R.en.sw.push(["approximately","about",3,99],["sufficient","enough",3,99],["purchase","buy",3,99],["assistance","help",3,99],["requires","needs",3,99],["require","need",3,99],["regarding","about",3,99],["additional","more",3,99],["attempt","try",3,99],["demonstrated","showed",3,99],["observe","see",4,99]);
+R.he.cl.push(/ראוי (?:לציין|לזכור|להדגיש)\s*(?:ש|כי\s*)?/g,/כידוע,?\s*/g,/מובן מאליו ש/g,/במילים אחרות,?\s*/g,/ניתן (?:לומר|לראות) ש/g,/כפי שצוין,?\s*/g,/(?:יש|כדאי) לזכור\s*(?:ש|כי\s*)?/g);
+R.en.cl.push(/it(?:'|’)s worth noting that\s*/gi,/it should be noted that\s*/gi,/it is evident that\s*/gi,/it can be said that\s*/gi,/as previously mentioned,?\s*/gi,/as mentioned (?:earlier|above),?\s*/gi,/in other words,?\s*/gi,/that being said,?\s*/gi,/having said that,?\s*/gi,/in essence,?\s*/gi,/essentially,\s*/gi,/to put it simply,?\s*/gi);
+R.he.sw.push(["הנו","הוא",1,99],["הנם","הם",1,99],["זאת ועוד,?","וגם",2,99],["יתרה מכך,?","ויותר מזה,",2,99],["אי לכך,?","אז",2,99],["משכך,?","אז",2,99],["משמעותית","הרבה",2,99],["באופן ניכר","הרבה",2,99],["מספר גדול של","הרבה",2,99]);
+R.en.sw.push(["in light of","because of",2,99],["with regard to","about",2,99],["as such,?","so",2,99],["thereby","so",2,99],["hence","so",2,99],["whilst","while",2,99],["ensures","makes sure",2,99],["ensure","make sure",2,99],["ensuring","making sure",2,99],["vital","important",2,99],["fundamental","basic",2,99],["utilization","use",2,99],["underscores","shows",2,99],["underscore","show",2,99],["highlights","shows",3,99],["plays a vital role in","is important for",2,99],["plays a crucial role in","is important for",2,99],["a wide array of","many",2,99],["a diverse range of","many",2,99]);
+R.he.sw=R.he.sw.filter(function(x){ return !/^(?:יתרה מכך|יתרה מזאת|יתר על כן|לפיכך|על כן|אי לכך|משכך|לעומת זאת)/.test(x[0]); });
+R.he.sw.push(["לעומת זאת,?","אבל",2,99],["יתרה מכך,?","חוץ מזה,",2,99],["יתרה מזאת,?","חוץ מזה,",2,99],["יתר על כן,?","חוץ מזה,",2,99],["לפיכך,?","בגלל זה",2,99],["על כן,?","בגלל זה",2,99],["אי לכך,?","בגלל זה",2,99],["משכך,?","בגלל זה",2,99]);
+var HP="(?<![א-ת])([ובלמהשכ]{0,3})",HQ="(?![א-ת])";
+var HIGH_HE=[["מהותי","חשוב"],["מהותית","חשובה"],["מהותיים","חשובים"],["מהותיות","חשובות"],
+ ["מכריע(?!\\s+מאוד)","חשוב מאוד"],["מכריעה(?!\\s+מאוד)","חשובה מאוד"],["מכריעים(?!\\s+מאוד)","חשובים מאוד"],["מכריעות(?!\\s+מאוד)","חשובות מאוד"],
+ ["חיוני","חשוב"],["חיונית","חשובה"],["חיוניים","חשובים"],["חיוניות","חשובות"],
+ ["קריטי","חשוב מאוד"],["קריטית","חשובה מאוד"],["קריטיים","חשובים מאוד"],["קריטיות","חשובות מאוד"],
+ ["להעמיק(?=\\s+ב)","להיכנס יותר לפרטים"],["להעמיק(?=\\s+את)","לחזק"],["למצות(?=\\s+את)","לנצל טוב יותר"],
+ ["דו[-־]ערכי","עם שני צדדים"],["דו[-־]ערכית","עם שני צדדים"],["דו[-־]ערכיים","עם שני צדדים"],["דו[-־]ערכיות","עם שני צדדים"],
+ ["מורכב(?!\\s+מ)","מסובך"],["מורכבת(?!\\s+מ)","מסובכת"],["מורכבים(?!\\s+מ)","מסובכים"],
+ ["נרחב","גדול"],["נרחבת","גדולה"],["נרחבים","גדולים"],["נרחבות","גדולות"],
+ ["הולם","מתאים"],["הולמת","מתאימה"],["הולמים","מתאימים"],["הולמות","מתאימות"],
+ ["לסייע","לעזור"],["מסייע","עוזר"],["מסייעת","עוזרת"],["מסייעים","עוזרים"],["מסייעות","עוזרות"],
+ ["עשוי(?=\\s+ל)","יכול"],["עשויה(?=\\s+ל)","יכולה"],["עשויים(?=\\s+ל)","יכולים"],["עשויות(?=\\s+ל)","יכולות"],
+ ["ללא","בלי"],["השלכות","תוצאות"],["הליך","תהליך"],["הליכים","תהליכים"],["לבחון","לבדוק"]];
+var HIGHRX=HIGH_HE.map(function(h){ return [new RegExp(HP+"("+h[0]+")"+HQ,"g"),function(m,pre){ return pre+h[1]; }]; });
+HIGHRX.push([new RegExp("(?<![א-ת])([ובלמ]{0,2})(ה?)(טמון|טמונה|טמונים|טמונות)"+HQ,"g"),function(m,pre,def,w){ return pre+(def?"ש":"")+({"טמון":"נמצא","טמונה":"נמצאת","טמונים":"נמצאים","טמונות":"נמצאות"})[w]; }]);
+HIGHRX.push([new RegExp(HP+"(פלטפורמות)"+HQ,"g"),function(m,pre){ return /ה$/.test(pre)?pre+"אתרים והאפליקציות":pre+"אתרים ואפליקציות"; }]);
+R.he.cl.push(/(?<![א-ת])(?<!הלכה )למעשה(?![א-ת]),?\s*/g,/יצוין כי\s*/g,/בימינו(?: אנו)?,?\s*/g,/בעידן הנוכחי,?\s*/g);
+R.en.cl.push(/it is worth mentioning that\s*/gi,/it(?:'|’)s important to understand that\s*/gi,/it is no secret that\s*/gi,/the fact of the matter is that\s*/gi,/in this day and age,?\s*/gi);
+var SWRX={};
+Object.keys(R).forEach(function(l){
+  SWRX[l]=R[l].sw.map(function(s){
+    return [l==="he"?new RegExp(HB+"(ו?)"+s[0]+HE,"g"):new RegExp("\\b"+s[0]+"(?![A-Za-z])\\s*(?=\\S)","gi"),s[1],s[2],s[3]];
+  });
+});
+function capLike(m,r){ return /^[A-Z]/.test(m)?r.charAt(0).toUpperCase()+r.slice(1):r; }
+
+/* ---------- ניקוי עיצוב ---------- */
+function stripMarkup(t){
+  t=t.replace(/\r/g,"").replace(/```/g,"");
+  t=t.replace(/^\s{0,3}#{1,6}\s*(.+)$/gm,function(_,h){return h.replace(/[:：]\s*$/,"")+"."});
+  t=t.replace(/\*\*(.+?)\*\*/g,"$1").replace(/__(.+?)__/g,"$1").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,"$1$2");
+  t=t.replace(/(\S)[ \t]+[•▪◦‣●][ \t]+(?=\S)/g,"$1\n• ").replace(/^\s*(?:[-*•·▪◦‣⁃➤➔→✓✔●○■□►▶–—]|\d+[.)])\s+/gm,"\u0001").replace(/^[ \t]*([-_*]\s*){3,}$/gm,"");
+  var out=[],buf=[];
+  function flush(){ if(buf.length){ out.push(buf.join(" ")); buf=[]; } }
+  t.split("\n").forEach(function(l){
+    if(l.charAt(0)==="\u0001"){
+      var s=l.slice(1).trim();
+      if(s&&!/[.!?]$/.test(s)) s+=".";
+      buf.push(s);
+    } else { flush(); out.push(l); }
+  });
+  flush();
+  return out.join("\n");
+}
+function dashes(t,lang){
+  var to=lang==="he"?" עד ":" to ";
+  return t
+    .replace(/(\d+(?:[.,]\d+)?)\s*[\u2012-\u2015\u2212]\s*(\d+(?:[.,]\d+)?)/g,"$1"+to+"$2")
+    .replace(/(\d+(?:[.,]\d+)?)\s+-\s+(\d+(?:[.,]\d+)?)(?![\d.,]*\s*=)/g,"$1"+to+"$2")
+    .replace(/\s*[\u2012-\u2015\u2E3A\u2E3B\uFE58]+\s*/g,", ")
+    .replace(/\s*\u2212\s+/g,", ")
+    .replace(/\s*-{2,}\s*/g,", ")
+    .replace(/\s+-\s+(?![\d.,]*\s*=)/g,", ")
+    .replace(/([.!?:])\s*,\s*/g,"$1 ")
+    .replace(/(^|\n)\s*,\s*/g,"$1")
+    .replace(/,\s*,+/g,",")
+    .replace(/,\s*([.!?])/g,"$1");
+}
+function tidy(t){
+  return t.replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?;:])/g,"$1").replace(/(^|\n)\s*[,;:]\s*/g,"$1").replace(/,\s*([.!?])/g,"$1").replace(/([.!?])\s*\./g,"$1").replace(/\n{3,}/g,"\n\n").replace(/^[ \t]+|[ \t]+$/gm,"");
+}
+function fixAn(t){
+  return t.replace(/\b(a|an) ([A-Za-z]+)/gi,function(m,art,w){
+    if(/^[A-Z]{2,}/.test(w)) return m;
+    var lw=w.toLowerCase(),vowel=(/^[aeiou]/.test(lw)&&!/^(univers|unit|uniform|unique|unified|union|use|user|usual|utensil|utility|euro|one|once|ubiq)/.test(lw))||/^(hour|honest|honor|heir)/.test(lw);
+    var want=vowel?"an":"a";
+    if(art.toLowerCase()===want) return m;
+    return (art.charAt(0)===art.charAt(0).toUpperCase()?want.charAt(0).toUpperCase()+want.slice(1):want)+" "+w;
+  });
+}
+function capFix(t){
+  return fixAn(t.replace(/(^|[.!?]\s+|\n)([a-z])/g,function(_,p,c){return p+c.toUpperCase();}));
+}
+function splitLong(s,limit,lang){
+  var w=s.trim().split(/\s+/);
+  if(w.length<=limit) return [s];
+  var best=-1,bd=1e9,mid=w.length/2,i,d,semi=false;
+  for(i=2;i<w.length-3;i++){
+    if(/;$/.test(w[i])){ d=Math.abs(i-mid)-100; if(d<bd){bd=d;best=i;semi=true;} }
+    else if(/,$/.test(w[i])&&R[lang].conj.test(w[i+1])){ d=Math.abs(i-mid); if(d<bd){bd=d;best=i;semi=false;} }
+  }
+  if(best<0) return [s];
+  var a=w.slice(0,best+1).join(" ").replace(/[,;]$/,""),rest=w.slice(best+1);
+  if(!semi){
+    if(lang==="he") rest[0]=rest[0].replace(/^ו(?=(?:גם|הוא|היא|הם|הן|זה|זו)(?![א-ת]))/,"");
+    else if(/^and$/i.test(rest[0])) rest.shift();
+  }
+  var b=rest.join(" ");
+  if(!b) return [s];
+  return [a+(/[.!?]$/.test(a)?"":"."),splitLong(b,limit,lang).join(" ")];
+}
+
+/* ---------- שכתוב מיידי ---------- */
+function gradeNum(){
+  var v=$("grade").value;
+  if(v!=="other") return +v;
+  var t=$("gradeFree").value,m=t.match(/\d+/);
+  if(m) return Math.max(1,Math.min(14,+m[0]));
+  var map=[["י[\"״׳']?\\s?ב",12],["י[\"״׳']?\\s?א",11],["י[׳']",10],["ט",9],["ח",8],["ז",7],["ו",6],["ה",5],["ד",4],["ג",3],["ב",2],["א",1]];
+  for(var i=0;i<map.length;i++) if(new RegExp(map[i][0]).test(t)) return map[i][1];
+  return 10;
+}
+function maxWords(g){ return g>=13?26:(g<7?Math.max(9,g+6):MAXW[g]||19); }
+
+function wordsOf(s){ return s.toLowerCase().match(/[a-zא-ת0-9]+/g)||[]; }
+var STOPW={he:/^(של|על|אל|עם|את|זה|זו|הוא|היא|הם|הן|כי|גם|אבל|או|אם|לא|כל|יש|אין|היה|היו|מאוד|יותר|פחות|אחרי|לפני|בין|עוד|כמו|רק|כך|שלא)$/,en:/^(the|and|that|this|with|from|for|are|was|were|has|have|had|but|not|you|they|their|there|them|will|would|can|could|its|which|what|when|also|into|than|then|more|most|such)$/};
+function stem(w,lang){
+  if(lang==="he"){ w=w.replace(/^[ובלמהשכ]{1,2}(?=[א-ת]{3,})/,""); return w.replace(/(?:ים|ות|ה|י)$/,"").slice(0,5); }
+  return w.replace(/(?:ing|ed|es|s|ly)$/,"").slice(0,6);
+}
+function csOf(s,lang){
+  var o={},c=0;
+  (s.toLowerCase().match(/[a-zא-ת]{3,}/g)||[]).forEach(function(w){ if(STOPW[lang].test(w)) return; var k=stem(w,lang); if(k.length>=3&&!o[k]){ o[k]=1; c++; } });
+  return {set:o,n:c};
+}
+function isDup(s,prev,lang){
+  var a=wordsOf(s); if(a.length<6) return false;
+  var na=nums(s),ca=csOf(s,lang);
+  for(var i=0;i<prev.length;i++){
+    var b=prev[i]; if(b.w.length<4) continue;
+    if(!na.every(function(n){return b.n.indexOf(n)>=0;})) continue;
+    var inter=0; a.forEach(function(w){ if(b.set[w]) inter++; });
+    if(inter/Math.min(a.length,b.w.length)>=.75) return true;
+    if(ca.n>=4&&b.cs.n>=4){
+      var ci=0; Object.keys(ca.set).forEach(function(k){ if(b.cs.set[k]) ci++; });
+      if(ca.n-ci<=1&&ci/ca.n>=.7) return true;
+    }
+  }
+  return false;
+}
+function splitPron(s,lang,limit){
+  var w=s.trim().split(/\s+/); if(w.length<=limit*.7) return [s];
+  var pr=lang==="he"?/^(הוא|היא|הם|הן|זה|זו)(?![א-ת])/:/^(it|they|he|she|we|this)$/i,best=-1,bd=1e9,mid=w.length/2;
+  for(var i=3;i<w.length-3;i++){ if(/,$/.test(w[i])&&pr.test(w[i+1])){ var d=Math.abs(i-mid); if(d<bd){bd=d;best=i;} } }
+  if(best<0) return [s];
+  return [w.slice(0,best+1).join(" ").replace(/,$/,"")+".",w.slice(best+1).join(" ")];
+}
+function mergeSubj(res,lang,limit,log){
+  var pr=lang==="he"?/^(הוא|היא|הם|הן|זה|זו)(?![א-ת])/:/^(it|they|he|she|we)\b/i,out=[];
+  for(var i=0;i<res.length;i++){
+    var a=res[i],b=res[i+1];
+    if(b&&/\.$/.test(a)&&/\.$/.test(b)){
+      var ma=a.match(pr),mb=b.match(pr);
+      if(ma&&mb&&ma[0].toLowerCase()===mb[0].toLowerCase()&&wc(b)>=3&&wc(a)+wc(b)-1<=limit*1.2){
+        var rest=b.slice(mb[0].length).trim();
+        a=a.replace(/\.$/,"")+(lang==="he"?" ו"+rest:" and "+rest); i++; log.mg++;
+      }
+    }
+    out.push(a);
+  }
+  return out;
+}
+function rhythm(res,lang,limit,log,strong){
+  if(res.length<4) return res;
+  var lens=res.map(wc),mean=lens.reduce(function(a,b){return a+b;},0)/lens.length;
+  var sd=Math.sqrt(lens.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/lens.length);
+  if(!mean||sd/mean>=(strong?.55:.4)) return res;
+  var out=[],budget=Math.max(1,Math.floor(res.length/(strong?3:4))),pr=lang==="he"?/^(הוא|היא|הם|הן|זה|זו|אלה)(?![א-ת])/:/^(it|they|this|he|she|we)\b/i;
+  for(var i=0;i<res.length;i++){
+    var s=res[i],n=res[i+1];
+    if(budget>0&&n&&pr.test(n)&&/\.$/.test(s)&&/\.$/.test(n)&&wc(s)+wc(n)<=limit*1.3){
+      s=s.replace(/\.$/,"")+(lang==="he"?", ו"+n:", and "+n.charAt(0).toLowerCase()+n.slice(1));
+      i++; budget--; log.mg++;
+    }
+    out.push(s);
+  }
+  return out;
+}
+var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}\u{200D}]/gu;
+function fmtExtra(t,log){
+  function r(rx,f){ t=t.replace(rx,function(){ log.fx++; return f.apply(null,arguments); }); }
+  r(/\[([^\]\n]+)\]\((?:https?:\/\/|www\.)[^)\s]*\)/g,function(m,a){return a;});
+  r(/\[\d{1,3}(?:\s*[,\u2013-]\s*\d{1,3})*\]/g,function(){return "";});
+  r(/\u3010[^\u3011]*\u3011/g,function(){return "";});
+  r(/`+([^`\n]*)`+/g,function(m,a){return a;});
+  r(/^[ \t]*>+[ \t]?/gm,function(){return "";});
+  r(/^(?=[^\n]*\|)[ \t]*\|?[ \t]*:?-{2,}:?[ \t]*(?:\|[ \t]*:?-{2,}:?[ \t]*)*\|?[ \t]*$/gm,function(){return "";});
+  r(/^[ \t]*\|(.+)\|[ \t]*$/gm,function(m,row){return row.split("|").map(function(c){return c.trim();}).filter(Boolean).join(", ");});
+  r(EMO,function(){return "";});
+  var q=t.trim().match(/^["\u201C]([^"\u201C\u201D]*)["\u201D]$/);
+  if(q){ t=q[1]; log.fx++; }
+  return t;
+}
+function spaceFix(t,log){
+  function r(rx,f){ t=t.replace(rx,function(){ log.fx++; return f.apply(null,arguments); }); }
+  r(/[\u200B\u200C\uFEFF\u00AD\u2060]/g,function(){return "";});
+  t=t.replace(/[\u00A0\u2009\u202F\u2002\u2003]/g," ");
+  r(/([,;])(?=[A-Za-z\u05D0-\u05EA])/g,function(m,a){return a+" ";});
+  r(/([!?])(?=[A-Z\u05D0-\u05EA])/g,function(m,a){return a+" ";});
+  r(/[ \t]+([,.;:!?])(?=\s|$)/g,function(m,a){return a;});
+  r(/,{2,}/g,function(){return ",";});
+  r(/(?<!\.)\.\.(?!\.)/g,function(){return ".";});
+  t=t.replace(/[ \t]+\n/g,"\n").replace(/\n[ \t]+/g,"\n").replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n");
+  return t.trim();
+}
+function dupWords(t,lang,log){
+  if(lang==="en") return t.replace(/\b([A-Za-z]{2,})(\s+\1\b)+/gi,function(m,w){ if(/^(had|that|very|bye|no)$/i.test(w)) return m; log.fx++; return w; });
+  return t.replace(/(^|\s)([א-ת]{2,})(?:\s+\2(?![א-ת]))+/g,function(m,sp,w){ if(w==="מאוד") return m; log.fx++; return sp+w; });
+}
+function punctFix(t,log){
+  if(/[\u201C\u201D\u201E\u201F\u2018\u2019\u201A\u201B]/.test(t)){ log.fx++; t=t.replace(/[\u201C\u201D\u201E\u201F]/g,"\"").replace(/[\u2018\u2019\u201A\u201B]/g,"'"); }
+  if(/\u2026/.test(t)){ log.fx++; t=t.replace(/\u2026/g,"..."); }
+  t=t.replace(/\?!|!\?/g,function(){ log.fx++; return "?"; });
+  t=t.replace(/([!?])\1+/g,function(m,a){ log.fx++; return a; });
+  t=t.replace(/!(?=\s|$)/g,function(){ log.fx++; return "."; });
+  t=t.replace(/;\s+/g,function(){ log.fx++; return ". "; });
+  return t.replace(/\(\s+/g,"(").replace(/\s+\)/g,")");
+}
+var OC={
+ he:{op:/^(?:כמובן|בהחלט|בוודאי|בשמחה|ודאי|בטח|אין בעיה|מצוין|נהדר|שאלה מצוינת|שאלה טובה)[!,.:]+\s*/,
+  lead:/^(?:להלן|הנה|ריכזתי|הכנתי)(?![א-ת])/,
+  close:/(?:אשמח (?:לעזור|לסייע|להמשיך|לעדכן|אם)|שמח לעזור|שמחה לעזור|מקווה ש(?:זה|הצלחתי|עזרתי|הסברתי|התשובה)|אם (?:יש לך|יש לכם|תרצה|תרצי|תרצו|תצטרך|תצטרכי|תצטרכו)[^.!?]*(?:שאל|עזרה|להמשיך|להרחיב|לדעת)|אל תהסס|אל תהססו|אל תהססי|אני כאן (?:כדי|לעזור|בשבילך|בשבילכם|אם)|הבחירה בידיים|הבחירה בידך|רוצה שאמשיך|רוצה שאכתוב|רוצה שאעזור|עדכנו אותי|עדכן אותי|תודה (?:רבה )?(?:על|שקראת|שהקשבת))/,
+  wish:/^(?:ו?בהצלחה|שיהיה בהצלחה)(?![א-ת])/,
+  meta:/^(?:בעבודה זו|בחיבור זה|במאמר זה|בטקסט זה|בסיכום זה|במסמך זה)\s[^.!?]*(?:אדון|נדון|אסקור|נסקור|אציג|נציג|אבחן|נבחן|אתאר|נתאר|סקרתי|דנתי|הצגתי|בחנתי|סקרנו|דנו|הצגנו|נעסוק|אעסוק|עוסק|עוסקת)/,
+  head:/^(?:\d+[.)]\s*)?(?:מבוא|סיכום|מסקנה|מסקנות|סיכום ומסקנות|תקציר|רקע)\s*[:.]?$/},
+ en:{op:/^(?:certainly|sure(?: thing)?|absolutely|of course|great question|good question|no problem|definitely|gladly)[!,.:;]+\s*/i,
+  lead:/^(?:here(?:'|’)s|here is|here are|below is|below are|i(?:'|’)ve (?:prepared|written|put together|created))(?![a-z])/i,
+  close:/(?:let me know|feel free|hope this helps|i hope (?:this|that) (?:helps|was helpful|is helpful)|happy to help|glad to help|i(?:'|’)d be happy|if you (?:have|need) any (?:other |further |more )?(?:questions|help|assistance)|don(?:'|’)t hesitate|i(?:'|’)m here to help|please let me know|thank you for (?:reading|asking)|would you like me to|want me to (?:continue|expand|elaborate|write))/i,
+  wish:/^(?:good luck|best of luck)\b/i,
+  meta:/^(?:in this (?:essay|article|paper|text|piece|summary),? (?:i|we) (?:will|shall)|this (?:essay|article|paper|text) (?:will|aims to|seeks to) (?:discuss|explore|examine|look at|analy[sz]e|cover)|i will (?:discuss|explore|examine|cover|outline) )/i,
+  head:/^(?:\d+[.)]\s*)?(?:introduction|conclusion|summary|overview|background)\s*[:.]?$/i}
+};
+function filterSents(t,lang,log){
+  var r=OC[lang],paras=t.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+  var splitter=lang==="he"?/(?<=[.!?])\s+/:/(?<=[.!?])\s+(?=[A-Z"“'(])/,out=[];
+  var total=paras.reduce(function(a,p){return a+p.split(splitter).length;},0);
+  paras.forEach(function(p,idx){
+    if(r.head.test(p)){ log.dr++; return; }
+    var res=[];
+    p.split(splitter).forEach(function(sn,i){
+      var s=sn.trim(); if(!s) return;
+      var m=s.match(r.op);
+      if(m&&(/!/.test(m[0])||i===0)){ s=s.slice(m[0].length).trim(); log.dr++; if(!s) return; }
+      if(idx===0&&i===0&&r.lead.test(s)){
+        var ci=s.indexOf(":");
+        if(ci>=0&&ci<80){ s=s.slice(ci+1).trim(); log.dr++; if(!s) return; }
+        else if(wc(s)<=12){ log.dr++; return; }
+      }
+      if(r.close.test(s)&&wc(s)<=40){ log.dr++; return; }
+      if(r.wish.test(s)&&wc(s)<=8){ log.dr++; return; }
+      if(total>=3&&r.meta.test(s)){ log.dr++; return; }
+      res.push(s);
+    });
+    if(res.length) out.push(res.join(" "));
+  });
+  return out.join("\n\n");
+}
+function specials(t,lang,log){
+  function r(rx,f){ t=t.replace(rx,function(){ log.cl++; return f.apply(null,arguments); }); }
+  if(lang==="he"){
+    r(/(^|\s)(ו?)לא מדובר רק ב(.+?),? אלא ב(.+?)([.!?])/g,function(_,s,v,a,b,p){return s+v+"מדובר גם ב"+a+" וגם ב"+b+p;});
+    r(/(^|\s)(ו?)לא רק (.+?),? אלא גם (.+?)([.!?])/g,function(_,s,v,a,b,p){return s+v+a+" וגם "+b+p;});
+    r(/(^|\s)(ו?)לא רק ([^,.!?]+?),?\s+אלא (?!גם )([^.!?]+)/g,function(_,s,v,a,b){return s+v+a+" וגם "+b;});
+    r(/(^|\s)בסופו של (?:יום|דבר),?/g,function(_,s){return s+"בסוף";});
+    r(/מצד אחד,?\s+(.+?),\s*(?:ו)?מצד שני,?\s+(.+?)([.!?])/g,function(_,a,b,p){return a+", אבל "+b+p;});
+    r(/מצד אחד,?\s*/g,function(){return "";});
+    r(/מצד שני,?\s*/g,function(){return "אבל ";});
+  } else {
+    r(/\b(?:it(?:'|’)s|it is|this is) not just ([^,.!?]+?),?\s+(?:it(?:'|’)s|it is|but) ([^.!?]+)([.!?])/gi,function(_,a,b,p){return "It’s "+a+" and "+b+p;});
+    r(/\b((?:\w+ ){1,5}?)(is|are) not just ([^,.!?]+?),?\s+(?:it(?:'|’)s|it is|they(?:'|’)re|they are|but) ([^.!?]+)([.!?])/gi,function(_,sub,v,a,b,p){return sub+v+" "+a+" and "+b+p;});
+    r(/\b((?:\w+ ){1,5}?)(isn(?:'|’)t|aren(?:'|’)t) just ([^,.!?]+?),?\s+(?:it(?:'|’)s|it is|they(?:'|’)re|they are|but) ([^.!?]+)([.!?])/gi,function(_,sub,v,a,b,p){return sub+(/^isn/i.test(v)?"is ":"are ")+a+" and "+b+p;});
+    t=t.replace(/\bnot (?:just|only) ([^,.!?]+?),?\s+but also ([^.!?]+)/gi,function(m,a,b){ if(/^(?:is|are|was|were|do|does|did|can|could|will|would|has|have|had)\b/i.test(a)) return m; log.cl++; return a+" and also "+b; });
+    r(/\bat the end of the day,?/gi,function(){return "in the end,";});
+    r(/\bon (?:the )?one hand,?\s+(.+?),\s*(?:and )?on the other hand,?\s+(.+?)([.!?])/gi,function(_,a,b,p){return a+", but "+b+p;});
+    r(/\bon (?:the )?one hand,?\s*/gi,function(){return "";});
+    r(/\bon the other hand,?\s*/gi,function(){return "but ";});
+    r(/(^|[.!?]\s+|\n)overall,\s*/gi,function(_,p){return p;});
+    r(/\bfirst and foremost,?/gi,function(){return "first,";});
+    r(/\blast but not least,?/gi,function(){return "finally,";});
+    r(/\b(?:all things considered|in a nutshell|when all is said and done),?\s*/gi,function(){return "";});
+  }
+  return t;
+}
+function dropSummary(t,lang,log){
+  var rules=R[lang],pp=t.split(/\n+/).filter(function(x){return x.trim();});
+  if(pp.length>=2&&rules.sum.test(pp[pp.length-1].trim())){
+    var lp=pp[pp.length-1],before=pp.slice(0,-1).join(" ").toLowerCase(),b0=nums(before);
+    var toks=lp.toLowerCase().match(/[a-zא-ת0-9]{4,}/g)||[];
+    var nw=toks.filter(function(w){ return before.indexOf(w)<0&&!(w.length>5&&(before.indexOf(w.slice(1))>=0||before.indexOf(w.slice(2))>=0)); }).length;
+    if(nums(lp).every(function(n){return b0.indexOf(n)>=0;})&&(!toks.length||nw/toks.length<=.6)){ pp.pop(); log.dr++; return pp.join("\n"); }
+  }
+  return t;
+}
+function cleanPass(t,lang,on,log,first){
+  if(on("format")){ t=stripMarkup(t); t=fmtExtra(t,log); }
+  if(on("space")) t=spaceFix(t,log);
+  if(on("dash")) t=dashes(t,lang);
+  if(on("cliche")){
+    if(first) t=dropSummary(t,lang,log);
+    t=specials(t,lang,log);
+    R[lang].cl.forEach(function(rx){ t=t.replace(rx,function(){log.cl++;return "";}); });
+    t=filterSents(t,lang,log);
+  }
+  return t;
+}
+function residual(out,lang,on){
+  var n=0;
+  scan(out,lang).forEach(function(h){
+    if(h.k==="dash"&&on("dash")) n++;
+    else if((h.k==="cl"||h.k==="oc"||h.k==="nb")&&on("cliche")) n++;
+    else if((h.k==="fm"||h.k==="bl")&&on("format")) n++;
+  });
+  return n;
+}
+function localRewrite(text,grade,st,lang){
+  var log={cl:0,sw:0,sp:0,dr:0,dd:0,mg:0,fx:0,left:0},o=st.opt||{};
+  function on(k){ return o[k]!==false; }
+  var t=cleanPass(text.replace(/\r/g,""),lang,on,log,true);
+  var addN=0,strong=!!st.strong;
+  if(on("swap")){
+    SWRX[lang].forEach(function(x){
+      if(st.lvl<x[2]||grade>x[3]) return;
+      var add=x[1]==="also,"||x[1]==="וגם"||x[1]==="חוץ מזה,";
+      t=t.replace(x[0],function(m,v){
+        log.sw++;
+        if(add&&(strong?(addN++)>0:(addN++)%2===1)) return "";
+        if(lang==="he") return (v&&x[1].charAt(0)!=="ו")?"ו"+x[1]:x[1];
+        return capLike(m,x[1])+" ";
+      });
+    });
+    if(lang==="he"){
+      HIGHRX.forEach(function(h){ t=t.replace(h[0],function(){ log.sw++; return h[1].apply(null,arguments); }); });
+      t=t.replace(/(^|[.!?]\s+|\n)וגם\s+/g,"$1גם ");
+    }
+    if(lang==="en"&&st.casual){
+      [[/\b(it|that|there|he|she) is\b/gi,"$1’s"],[/\b(they|we|you) are\b/gi,"$1’re"],[/\b(do|does|did|is|are|was|were|has|have|had) not\b/gi,"$1n’t"],[/\bcannot\b/gi,"can’t"],[/\bwill not\b/gi,"won’t"]].forEach(function(c){ t=t.replace(c[0],c[1]); });
+    }
+  }
+  var split=on("split"),limit=split?Math.round(maxWords(grade)*st.k):1e6;
+  var paras=t.split(/\n+/).map(function(q){return q.trim();}).filter(Boolean),kept=[],prev=[],seen={};
+  var splitter=lang==="he"?/(?<=[.!?])\s+/:/(?<=[.!?])\s+(?=[A-Z"“'(])/;
+  paras.forEach(function(para){
+    var res=[];
+    para.split(splitter).forEach(function(sn){
+      sn=sn.trim(); if(!sn) return;
+      if(on("space")){
+        var key=sn.toLowerCase().replace(/[^a-zא-ת0-9]+/g,"");
+        if(wc(sn)>=3&&seen[key]){log.dd++;return;}
+        seen[key]=1;
+        if(isDup(sn,prev,lang)){log.dd++;return;}
+      }
+      var wl=wordsOf(sn),set={}; wl.forEach(function(w){set[w]=1;});
+      prev.push({w:wl,set:set,n:nums(sn),cs:csOf(sn,lang)});
+      var parts=split?splitLong(sn,limit,lang):[sn];
+      if(split&&st.strong) parts=parts.reduce(function(a,x){ return a.concat(splitPron(x,lang,limit)); },[]);
+      if(parts.length>1) log.sp++;
+      parts.forEach(function(x){res.push(x);});
+    });
+    if(split) res=rhythm(mergeSubj(res,lang,limit,log),lang,limit,log,!!st.strong);
+    if(res.length) kept.push(res.join(" "));
+  });
+  var out=kept.join("\n\n");
+  if(on("space")) out=dupWords(out,lang,log);
+  if(on("punct")) out=punctFix(out,log);
+  out=tidy(out); if(lang==="en") out=capFix(out);
+  for(var k=0;k<4;k++){
+    var before=out;
+    out=cleanPass(out,lang,on,log,false); out=tidy(out); if(lang==="en") out=capFix(out);
+    if(out===before) break;
+  }
+  if(on("format")) out=out.replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,6}\s*/gm,"").replace(/^[ \t]*[-*•·▪◦●]\s+/gm,"");
+  if(on("dash")) out=dashes(out,lang);
+  out=tidy(out); if(lang==="en") out=capFix(out);
+  log.left=residual(out,lang,on);
+  return {text:out,log:log};
+}
+
+/* ---------- AI ---------- */
+
+/* ---------- מספרים והשוואה ---------- */
+function nums(t){ return (t.replace(/\[\d{1,3}(?:\s*[,\u2013-]\s*\d{1,3})*\]/g,"").match(/\d+(?:[.,]\d+)?/g)||[]); }
+function checkFacts(a,b){
+  var x=nums(a),y=nums(b),el=$("check");
+  var miss=x.filter(function(n){return y.indexOf(n)<0;}),extra=y.filter(function(n){return x.indexOf(n)<0;});
+  if(!miss.length&&!extra.length){ el.className="msg ok"; el.textContent=T.ok; return; }
+  el.className="msg warn";
+  el.textContent=T.bad+(miss.length?T.miss+miss.join(", ")+".":"")+(extra.length?T.added+extra.join(", ")+".":"")+T.review;
+}
+function renderDiff(a,b){
+  var box=$("diff"); box.textContent="";
+  var A=a.match(/\S+|\n+/g)||[],B=b.match(/\S+|\n+/g)||[],n=A.length,m=B.length;
+  if(n*m>4e6){ box.textContent=T.nodiff; return; }
+  var W=m+1,dp=new Uint16Array((n+1)*W),i,j;
+  for(i=n-1;i>=0;i--) for(j=m-1;j>=0;j--) dp[i*W+j]=A[i]===B[j]?dp[(i+1)*W+j+1]+1:Math.max(dp[(i+1)*W+j],dp[i*W+j+1]);
+  var ops=[];i=0;j=0;
+  while(i<n&&j<m){
+    if(A[i]===B[j]){ops.push([0,A[i]]);i++;j++;}
+    else if(dp[(i+1)*W+j]>=dp[i*W+j+1]){ops.push([-1,A[i]]);i++;}
+    else {ops.push([1,B[j]]);j++;}
+  }
+  while(i<n) ops.push([-1,A[i++]]);
+  while(j<m) ops.push([1,B[j++]]);
+  ops.forEach(function(o){
+    var w=o[1];
+    if(w.charAt(0)==="\n"){ if(o[0]>=0){box.appendChild(document.createElement("br"));} return; }
+    var el=o[0]===0?document.createTextNode(w):document.createElement(o[0]<0?"del":"ins");
+    if(o[0]!==0) el.textContent=w;
+    box.appendChild(el); box.appendChild(document.createTextNode(" "));
+  });
+}
+function applyNote(text){
+  var n=$("pn").value.trim(); if(!n) return text;
+  var pos=$("pnPos").value,ps=text.split(/\n{2,}/);
+  if(pos==="start") return n+"\n\n"+text;
+  if(pos==="mid"&&ps.length>1){ ps.splice(1,0,n); return ps.join("\n\n"); }
+  return text+"\n\n"+n;
+}
+function show(text,src,noSave,raw){
+  var shown=raw===false?text:applyNote(text);
+  last=shown; $("out").textContent=shown; checkFacts(src,text); renderDiff(src,shown);
+  var r=analyze(src,text);
+  ["out","diff","hl","meterP"].forEach(function(id){ var e=$(id); e.classList.remove("fresh"); void e.offsetWidth; e.classList.add("fresh"); });
+  if(!noSave) pushHist({t:Date.now(),l:L,g:$("grade").value,gf:$("gradeFree").value,s:$("style").value,src:src,out:shown,rb:r.rb,ra:r.ra,fd:r.fd});
+}
+function status(s){ $("status").textContent=s; }
+function curText(){ return $("out").innerText.trim(); }
+
+/* ---------- סימנים, ציון, היסטוריה ---------- */
+var NB={he:[/לא מדובר רק ב.+?,? אלא ב.+?[.!?]/,/לא רק .+?,? אלא גם .+?[.!?]/,/מצד אחד.+?מצד שני.+?[.!?]/],en:[/\b(?:it(?:'|’)s|it is|this is) not just [^,.!?]+?,?\s+(?:it(?:'|’)s|it is|but) [^.!?]+[.!?]/i,/\bnot just [^,.!?]+?,?\s+but also [^.!?]+/i,/\bon (?:the )?one hand.+?on the other hand.+?[.!?]/i]};
+var XT={he:[/בסופו של (?:יום|דבר)/,/(?:בוא|הבה) נצלול/],en:[/\bat the end of the day/i,/let(?:'|’)s dive (?:in|deeper)/i]};
+var KW={dash:6,cl:10,oc:10,nb:8,bl:4,fm:3,fo:2};
+function wc(t){ return (t.match(/\S+/g)||[]).length; }
+function scan(t,lang){
+  var h=[],rules=R[lang],m;
+  function add(rx,k){
+    var r=new RegExp(rx.source,rx.flags.indexOf("g")<0?rx.flags+"g":rx.flags);
+    while((m=r.exec(t))){ if(!m[0]){r.lastIndex++;continue;} h.push({i:m.index,j:m.index+m[0].length,k:k}); }
+  }
+  add(/[\u2012-\u2015\u2E3A\u2E3B\uFE58]|-{2,}|\s-\s(?![\d.,]*\s*=)/,"dash");
+  rules.cl.forEach(function(r){add(r,"cl");});
+  XT[lang].forEach(function(r){add(r,"cl");});
+  NB[lang].forEach(function(r){add(r,"nb");});
+  var sr=/[^.!?\n]+[.!?]?/g,oc=OC[lang];
+  while((m=sr.exec(t))){
+    var sx=m[0].trim(); if(!sx) continue;
+    if((oc.close.test(sx)&&wc(sx)<=40)||(oc.wish.test(sx)&&wc(sx)<=8)) h.push({i:m.index,j:m.index+m[0].length,k:"oc"});
+    var om=sx.match(oc.op); if(om&&/!/.test(om[0])) h.push({i:m.index,j:m.index+om[0].length,k:"oc"});
+  }
+  var lr=/^[^\n]+$/gm;
+  while((m=lr.exec(t))){ var lm=m[0].trim().match(oc.op); if(lm) h.push({i:m.index,j:m.index+lm[0].length,k:"oc"}); }
+  var bl=[],br=/^[ \t]*(?:[-*•]|\d+[.)])\s+.*$/gm;
+  while((m=br.exec(t))) bl.push({i:m.index,j:m.index+m[0].length,k:"bl"});
+  if(bl.length>=3) h=h.concat(bl);
+  add(/\[\d{1,3}\]/,"fm"); add(EMO,"fm"); add(/\*\*.+?\*\*/,"fm"); add(/^[ \t]{0,3}#{1,6}\s.*$/m,"fm");
+  SWRX[lang].forEach(function(x){ if(x[2]<=2) add(x[0],"fo"); });
+  if(lang==="he") HIGHRX.forEach(function(h){ add(h[0],"fo"); });
+  h.sort(function(a,b){return a.i-b.i||b.j-a.j;});
+  var out=[],end=-1;
+  h.forEach(function(x){ if(x.i>=end){out.push(x);end=x.j;} });
+  return out;
+}
+function risk(t,hits){
+  var raw=0; hits.forEach(function(h){raw+=KW[h.k]||0;});
+  var lens=t.split(/(?<=[.!?])\s+/).map(wc).filter(function(n){return n>0;});
+  if(lens.length>=5){
+    var mean=lens.reduce(function(a,b){return a+b;},0)/lens.length;
+    var sd=Math.sqrt(lens.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/lens.length);
+    if(mean>0&&sd/mean<.35) raw+=Math.round((.35-sd/mean)*60);
+  }
+  var sc=raw*100/(raw+25+wc(t)*.1),fw=Math.min(1,wc(t)/60);
+  return Math.min(99,Math.round(sc*(.55+.45*fw)));
+}
+function fidelity(src,out){
+  var sn=nums(src),on=nums(out),kept=sn.filter(function(n){return on.indexOf(n)>=0;}).length;
+  var extra=on.filter(function(n){return sn.indexOf(n)<0;}).length,numS=sn.length?kept/sn.length:1;
+  var ents=[],m,er=/[a-z,;]\s+([A-Z][A-Za-z]{2,})|\b([A-Z]{2,})\b|["“״]([^"“”״]{3,60})["”״]/g;
+  while((m=er.exec(src))) ents.push((m[1]||m[2]||m[3]).toLowerCase());
+  var lo=out.toLowerCase(),entS=ents.length?ents.filter(function(e){return lo.indexOf(e)>=0;}).length/ents.length:1;
+  var toks=(src.toLowerCase().match(/[a-zא-ת]{5,}/g)||[]).filter(function(w,i,a){return a.indexOf(w)===i;});
+  var tk=toks.filter(function(w){ var stem=w.length>6?w.slice(0,w.length-2):w; return lo.indexOf(stem)>=0||(w.length>5&&(lo.indexOf(w.slice(1))>=0||lo.indexOf(w.slice(2))>=0)); }).length;
+  var tp=toks.length?tk/toks.length:1;
+  var score=Math.round(100*(.55*numS+.2*entS+.25*Math.min(1,tp/.8)))-extra*12;
+  return {score:Math.max(0,Math.min(100,score)),kept:kept,total:sn.length,extra:extra,termPct:tp*100};
+}
+function animNum(el,to){
+  var from=parseInt(el.textContent)||0;
+  if(reduced()||from===to){ el.textContent=to+"%"; return; }
+  var t0=performance.now();
+  (function f(n){ var p=Math.min(1,(n-t0)/700); el.textContent=Math.round(from+(to-from)*p)+"%"; if(p<1) requestAnimationFrame(f); })(t0);
+}
+function gauge(f,v,val){ f.style.width=val+"%"; f.className=val<35?"lo":val<65?"mid":"hi"; animNum(v,val); }
+var st={src:"",rem:0};
+function chips(src,text,rem){
+  var c=$("chips"); c.textContent="";
+  [[T.w,wc(src)+" | "+wc(text)],[T.c,src.length+" | "+text.length],[T.removed,rem]].forEach(function(x){
+    var d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");
+    d.className="chip"; b.textContent=x[1]; s.textContent=x[0]; d.appendChild(b); d.appendChild(s); c.appendChild(d);
+  });
+}
+function renderHits(src,hits){
+  var box=$("hl"),lg=$("lg3"); box.textContent=""; lg.textContent="";
+  if(!hits.length){ box.textContent=T.nohits; return; }
+  var seen={},pos=0;
+  hits.forEach(function(h){
+    if(h.i>pos) box.appendChild(document.createTextNode(src.slice(pos,h.i)));
+    var mk=document.createElement("mark"); mk.className="k-"+h.k; mk.title=T.kl[h.k]; mk.textContent=src.slice(h.i,h.j); mk.dataset.k=h.k; mk.dataset.m=src.slice(h.i,h.j).slice(0,90); mk.tabIndex=0; mk.setAttribute("role","button");
+    box.appendChild(mk); pos=h.j; seen[h.k]=(seen[h.k]||0)+1;
+  });
+  if(pos<src.length) box.appendChild(document.createTextNode(src.slice(pos)));
+  Object.keys(seen).forEach(function(k){ var m=document.createElement("mark"); m.className="k-"+k; m.dataset.k=k; m.tabIndex=0; m.setAttribute("role","button"); m.textContent=T.kl[k]+" ("+seen[k]+")"; lg.appendChild(m); });
+}
+function analyze(src,text){
+  var hb=scan(src,TL),ha=scan(text,TL),rb=risk(src,hb),ra=risk(text,ha),rem=Math.max(0,hb.length-ha.length),f=fidelity(src,text);
+  $("meterP").hidden=false;
+  gauge($("fb"),$("vb"),rb); gauge($("fa"),$("va"),ra);
+  $("ff").style.width=f.score+"%"; $("ff").className=f.score>=85?"lo":f.score>=60?"mid":"hi"; animNum($("vf"),f.score);
+  $("fdNote").textContent=T.fdNote.replace("{a}",f.kept).replace("{b}",f.total).replace("{c}",f.extra).replace("{d}",Math.round(f.termPct));
+  $("t_heur").textContent=T.heur+(wc(src)<40?" "+T.shortNote:"");
+  chips(src,text,rem); renderHits(src,hb); st={src:src,rem:rem,rb:rb,ra:ra,fd:f.score};
+  return {rb:rb,ra:ra,fd:f.score};
+}
+$("out").addEventListener("input",function(){ if(st.src) chips(st.src,curText(),st.rem); });
+function loadHist(){ try{ return JSON.parse(localStorage.getItem("hz_hist")||"[]").filter(function(e){return e.md!=="solve";}); }catch(e){ return []; } }
+function pushHist(e){
+  if(!histTextOn()){ e.src=""; e.out=""; }
+  var a=loadHist(); a.unshift(e); a=a.slice(0,8);
+  try{ localStorage.setItem("hz_hist",JSON.stringify(a)); }catch(x){}
+  renderHist();
+}
+function restore(e){
+  if(e.l!==L){ $("lang").value=e.l; applyLang(e.l); }
+  $("grade").value=e.g; $("gradeFree").hidden=e.g!=="other"; $("gradeFree").value=e.gf||"";
+  $("style").value=e.s; $("src").value=e.src; $("src").value=e.src; TL=detectLang(e.src); show(e.out,e.src,true,false);
+  status("");
+}
+function renderHist(){
+  var box=$("hist"); box.textContent=""; var a=loadHist();
+  if(!a.length){ box.textContent=T.noh; return; }
+  a.forEach(function(e){
+    var r=document.createElement("div"),s=document.createElement("span");
+    r.className="hrow";
+    s.textContent=new Date(e.t).toLocaleString(e.l==="he"?"he-IL":"en-US",{dateStyle:"short",timeStyle:"short"})+" | "+e.rb+"% / "+e.ra+"% | "+(e.src?e.src.slice(0,50).replace(/\s+/g," "):T.noText);
+    r.appendChild(s);
+    if(e.src){ var b=document.createElement("button"); b.className="sec"; b.type="button"; b.textContent=T.restore; b.onclick=function(){restore(e);}; r.appendChild(b); }
+    box.appendChild(r);
+  });
+}
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  $("themeBtn").textContent=t==="dark"?T.toLight:T.toDark;
+  try{ localStorage.setItem("hz_theme",t); }catch(e){}
+}
+$("themeBtn").addEventListener("click",function(){ setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"); });
+$("histClear").addEventListener("click",function(){ try{localStorage.removeItem("hz_hist");}catch(e){} renderHist(); });
+
+/* ---------- פתרון עבודה ---------- */
+
+/* ---------- כרטיס שיתוף ---------- */
+function drawCard(){
+  if(!st.src){ status(T.noCard); return false; }
+  var c=$("cv"),x=c.getContext("2d"),W=1080,H=1920,he=L==="he",F="\"Rubik\",\"Segoe UI\",Arial,sans-serif";
+  x.fillStyle="#101317"; x.fillRect(0,0,W,H);
+  function glow(cx,cy,r,col){ var rg=x.createRadialGradient(cx,cy,0,cx,cy,r); rg.addColorStop(0,col); rg.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=rg; x.fillRect(0,0,W,H); }
+  
+  x.direction=he?"rtl":"ltr"; x.textBaseline="alphabetic";
+  function tx(str,px,y,size,color,wt,al){ x.textAlign=al||"center"; x.font=(wt||700)+" "+size+"px "+F; x.fillStyle=color; x.fillText(str,px,y); }
+  function rr(a,b,w,h,r,fill,stroke){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); x.fillStyle=fill; x.fill(); if(stroke){ x.strokeStyle=stroke; x.lineWidth=2; x.stroke(); } }
+  function col(v){ return v<35?"#4ee3a4":v<65?"#ffb454":"#ff6b7a"; }
+  rr(60,90,360,100,50,"rgba(255,255,255,.08)","rgba(255,255,255,.14)");
+  (function(px,py,sz){
+    x.save(); x.translate(px,py); x.scale(sz/512,sz/512);
+    rr(0,0,512,512,112,"#15191f","#2d343e");
+    x.translate(-6,-9);
+    x.fillStyle="#f0d9b5"; x.beginPath(); x.moveTo(250,330); x.lineTo(250,390); x.lineTo(136,360); x.closePath(); x.fill();
+    x.fillStyle="#5b6570"; x.beginPath(); x.moveTo(136,360); x.lineTo(170,346); x.lineTo(170,374); x.closePath(); x.fill();
+    x.strokeStyle="#3dd6b0"; x.lineWidth=60; x.lineCap="round"; x.lineJoin="round"; x.stroke(new Path2D("M150 170H300Q370 170 370 240V290Q370 360 300 360"));
+    x.lineCap="butt"; x.stroke(new Path2D("M300 360H250"));
+    x.fillStyle="#2bb08f"; x.fillRect(252,330,12,60);
+    x.fillStyle="#f0d9b5"; x.fill(new Path2D("M418 78Q423 108 453 113Q423 118 418 148Q413 118 383 113Q413 108 418 78Z"));
+    x.restore();
+  })(72,96,88);
+  tx("Humanize",178,156,46,"#eef0fb",700,"left");
+  tx(T.cardTitle,W/2,330,76,"#eef0fb",800);
+  var g2=$("grade"),gl=g2.value==="other"?$("gradeFree").value:g2.options[g2.selectedIndex].text;
+  tx(gl+" | "+$("style").options[$("style").selectedIndex].text,W/2,410,42,"#929bbd",500);
+  rr(60,480,960,640,56,"rgba(255,255,255,.06)","rgba(255,255,255,.12)");
+  function big(cx,label,val){
+    tx(label,cx,580,44,"#929bbd",600); tx(val+"%",cx,790,200,col(val),800);
+    rr(cx-150,850,300,26,13,"rgba(255,255,255,.1)");
+    if(val>0){ var w=Math.max(26,300*val/100); rr(he?cx+150-w:cx-150,850,w,26,13,col(val)); }
+  }
+  var xB=he?765:315,xA=he?315:765,d=he?-1:1;
+  big(xB,T.cardBefore,st.rb); big(xA,T.cardAfter,st.ra);
+  x.strokeStyle="#3dd6b0"; x.lineWidth=12; x.lineCap="round"; x.beginPath();
+  x.moveTo(540-34*d,700); x.lineTo(540+34*d,700); x.moveTo(540+8*d,674); x.lineTo(540+34*d,700); x.lineTo(540+8*d,726); x.stroke();
+  var drop=st.rb-st.ra;
+  if(drop>0){
+    var label=T.cardDrop.replace("{n}",drop); x.font="700 50px "+F;
+    var pw=Math.min(900,x.measureText(label).width+90);
+    rr((W-pw)/2,950,pw,100,50,"rgba(78,227,164,.16)"); tx(label,W/2,1017,50,"#4ee3a4",700);
+  }
+  var tiles=[[T.cardSigns,st.rem,"#eef0fb"],[T.cardFid,st.fd+"%",st.fd>=85?"#4ee3a4":st.fd>=60?"#ffb454":"#ff6b7a"],[T.cardWords,wc(curText()),"#eef0fb"]];
+  tiles.forEach(function(t,i){
+    var a=60+i*335; rr(a,1200,290,230,36,"rgba(255,255,255,.06)","rgba(255,255,255,.12)");
+    var vs=String(t[1]).length>6?44:84; tx(String(t[1]),a+145,1315,vs,t[2],800); tx(t[0],a+145,1385,30,"#929bbd",600);
+  });
+  tx(T.cardTag,W/2,1580,42,"#eef0fb",600);
+  tx(T.cardNote,W/2,1850,28,"#7b84a8",500);
+  return true;
+}
+function dstat(m){ $("dst").textContent=m; }
+function cardBlob(){ return new Promise(function(r){ $("cv").toBlob(r,"image/png"); }); }
+$("cardBtn").addEventListener("click",function(){ if(drawCard()){ dstat(""); $("shareD").showModal(); } });
+$("closeD").addEventListener("click",function(){ $("shareD").close(); });
+$("dl").addEventListener("click",async function(){
+  var b=await cardBlob(),a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="humanize-card.png"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+$("sh").addEventListener("click",async function(){
+  try{
+    var b=await cardBlob(),f=new File([b],"humanize-card.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else dstat(T.noShare);
+  }catch(e){ if(e&&e.name!=="AbortError") dstat(T.noShare); }
+});
+$("cpi").addEventListener("click",async function(){
+  try{ var b=await cardBlob(); await navigator.clipboard.write([new ClipboardItem({"image/png":b})]); dstat(T.imgCopied); }
+  catch(e){ dstat(T.imgFail); }
+});
+
+/* ---------- הסבר וקיצורים ---------- */
+function showPop(m){
+  var e=T.ex[m.dataset.k]; if(!e) return;
+  var p=$("pop"); p.textContent="";
+  var b=document.createElement("b"),d=document.createElement("p"); b.textContent=e.t; d.textContent=e.d; d.style.margin="6px 0 0";
+  p.appendChild(b); p.appendChild(d);
+  if(m.dataset.m){ var cd=document.createElement("code"); cd.textContent=m.dataset.m; p.appendChild(cd); }
+  p.hidden=false;
+  var r=m.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  var left=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),top=r.bottom+8;
+  if(top+h>innerHeight-8) top=Math.max(8,r.top-h-8);
+  p.style.left=left+"px"; p.style.top=top+"px";
+}
+document.addEventListener("click",function(ev){
+  var m=ev.target.closest&&ev.target.closest("mark");
+  if(m&&(m.closest("#hl")||m.closest("#lg3"))) showPop(m);
+  else if(!(ev.target.closest&&ev.target.closest("#pop"))) $("pop").hidden=true;
+});
+document.addEventListener("keydown",function(ev){
+  var mod=ev.ctrlKey||ev.metaKey;
+  if(ev.key==="Escape"){ $("pop").hidden=true; return; }
+  if(ev.key==="Enter"&&ev.target.tagName==="MARK"){ showPop(ev.target); ev.preventDefault(); return; }
+  if(mod&&ev.key==="Enter"){ ev.preventDefault(); if(ev.shiftKey) doLocal(true); else doLocal(); return; }
+  if(ev.altKey&&!mod){
+    var map={KeyC:"copy",KeyO:"openw",KeyS:"cardBtn",KeyD:"themeBtn"};
+    if(map[ev.code]){ ev.preventDefault(); $(map[ev.code]).click(); }
+    else if(/^Digit[123]$/.test(ev.code)){ ev.preventDefault(); tab(+ev.code.slice(5)); }
+  }
+});
+
+/* ---------- חלון נפרד ---------- */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function openWin(){
+  var text=curText(); if(!text||text===T.empty){status(T.need);return;}
+  var w=window.open("","_blank"); if(!w){status(T.popup);return;}
+  var css="body{margin:0;background:#f3f1ea;color:#1c2541;font:18px/1.8 'Segoe UI',Arial,sans-serif}.bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#1c2541}.bar button{font:inherit;font-weight:600;padding:8px 14px;border:0;border-radius:8px;cursor:pointer;background:#fffefa;color:#1c2541}#doc{max-width:760px;margin:24px auto;padding:28px;background:#fffefa;min-height:60vh;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}@media print{.bar{display:none}body{background:#fff}#doc{margin:0;padding:0;max-width:none}}";
+  var js=["var d=document.getElementById('doc');",
+   "document.getElementById('c').onclick=function(){navigator.clipboard.writeText(d.innerText)};",
+   "document.getElementById('p').onclick=function(){window.print()};",
+   "document.getElementById('s').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.innerText],{type:'text/plain;charset=utf-8'}));a.download='text.txt';a.click()};"].join("");
+  w.document.write("<!DOCTYPE html><html lang=\""+L+"\" dir=\""+(L==="he"?"rtl":"ltr")+"\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>"+esc(T.title)+"</title><style>"+css+"</style></head><body><div class=\"bar\"><button id=\"c\">"+T.winCopy+"</button><button id=\"p\">"+T.winPrint+"</button><button id=\"s\">"+T.winSave+"</button></div><div id=\"doc\" contenteditable=\"true\">"+esc(text)+"</div><script>"+js+"<\/script></body></html>");
+  w.document.close();
+}
+
+/* ---------- ממשק ---------- */
+function applyLang(l){
+  L=l; T=I18[l];
+  document.documentElement.lang=l; document.documentElement.dir=l==="he"?"rtl":"ltr"; document.title=T.title;
+  var ids={t_title:"title",t_sub:"sub",t_lang:"lang",t_grade:"grade",t_style:"style",t_src:"src",t_legend:"legend",runLocal:"run",quickBtn:"quick",clear:"clear",tab1:"tab1",tab2:"tab2",tab3:"tab3",copy:"copy",openw:"openw",t_rb:"rb",t_ra:"ra",t_heur:"heur",t_hist:"hist",histClear:"histClear",cardBtn:"card",dl:"dl",sh:"sh",cpi:"cpi",closeD:"close",t_pn:"pn",t_pnp:"pnp",o_e:"pe",o_s:"ps",o_m:"pm",t_fd:"fd",t_pop:"popHint",t_keys:"keysT",keysList:"keys",t_steps:"steps",t_tg:"tg",skipL:"skip",ckT:"ckT",ckP:"ckP",ckAll:"ckAll",ckNec:"ckNec",ckSet:"ckSet",ckDT:"ckDT",ckNL:"ckNL",ckND:"ckND",ckAL:"ckAL",ckAD:"ckAD",ckSave:"ckSave",ckClose:"close",docX:"close",f_terms:"fTerms",f_priv:"fPriv",f_cook:"fCook",f_ref:"fRef",f_a11y:"fA11y",f_ckset:"fCkset",f_note:"fNote",privHint:"privHint",histTextL:"histText",a11yT:"a11yT",a11yX:"close",a11yInc:"a11yInc",a11yDec:"a11yDec",a11yHc:"a11yHc",a11yLk:"a11yLk",a11yNa:"a11yNa",a11yRs:"a11yRs",authBtn:"authBtn",authT:"authT",authX:"close",authG:"authG",authOr:"authOr",authEmL:"authEm",authPwL:"authPw",authReg:"authReg",authIn:"authIn",authHint:"authHint",authDel:"authDel",authOptL:"authOpt",authResend:"authResend",authUndo:"authUndo",authOut:"authOut"};
+  Object.keys(ids).forEach(function(k){ $(k).textContent=T[ids[k]]; });
+  var g=$("grade"),cur=g.value||"12"; g.textContent="";
+  [7,8,9,10,11,12].forEach(function(n,i){ var o=document.createElement("option"); o.value=n; o.textContent=T.nogr[i]; g.appendChild(o); });
+  var o=document.createElement("option"); o.value="other"; o.textContent=T.other; g.appendChild(o);
+  g.value=cur;
+  var s=$("style"),sc=s.value||"1"; s.textContent="";
+  ["1","2","3"].forEach(function(v){ var o2=document.createElement("option"); o2.value=v; o2.textContent=T["s"+v]; s.appendChild(o2); });
+  s.value=sc;
+  $("src").placeholder=T.ph; $("gradeFree").placeholder=T.gph;
+  if(!last) $("out").textContent=T.empty;
+  $("pn").placeholder=T.pnph; renderTg(); applyUi();
+  setTheme(document.documentElement.dataset.theme||"dark"); renderHist();
+}
+function tab(n){
+  [1,2,3].forEach(function(i){ $("pane"+i).hidden=n!==i; $("tab"+i).setAttribute("aria-selected",n===i); });
+}
+$("lang").addEventListener("change",function(){ applyLang($("lang").value); });
+$("grade").addEventListener("change",function(){ $("gradeFree").hidden=$("grade").value!=="other"; });
+$("tab1").addEventListener("click",function(){tab(1)});
+$("tab2").addEventListener("click",function(){tab(2)});
+$("tab3").addEventListener("click",function(){tab(3)});
+function reduced(){ return matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("na"); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r,reduced()?0:ms); }); }
+function busy(v){ ["runLocal","quickBtn"].forEach(function(id){ $(id).disabled=v; }); }
+function beginScan(src){
+  $("scanW").classList.add("on"); status(T.scanning);
+  var rb=risk(src,scan(src,TL)); $("meterP").hidden=false; gauge($("fb"),$("vb"),rb); gauge($("fa"),$("va"),rb);
+}
+function endScan(){ $("scanW").classList.remove("on"); }
+var TG=[["dash","tgDash"],["cliche","tgCl"],["swap","tgSw"],["split","tgSp"],["punct","tgPu"],["space","tgSpc"],["format","tgFm"]],tgState={};
+try{ tgState=JSON.parse(localStorage.getItem("hz_tg")||"{}"); }catch(e){ tgState={}; }
+function getOpts(){ var o={}; TG.forEach(function(x){ o[x[0]]=tgState[x[0]]!==false; }); return o; }
+function saveTg(){ try{ localStorage.setItem("hz_tg",JSON.stringify(tgState)); }catch(e){} }
+function renderTg(){
+  var row=$("tgRow"); row.textContent="";
+  TG.forEach(function(x){
+    var b=document.createElement("button"); b.type="button"; b.className="sec"; b.textContent=T[x[1]]; b.title=T[x[1]+"D"]||"";
+    b.setAttribute("aria-pressed",tgState[x[0]]!==false);
+    b.addEventListener("click",function(){ tgState[x[0]]=tgState[x[0]]===false; saveTg(); renderTg(); });
+    row.appendChild(b);
+  });
+  var all=document.createElement("button"); all.type="button"; all.className="sec"; all.textContent=T.tgAll;
+  all.addEventListener("click",function(){
+    var allOn=TG.every(function(x){return tgState[x[0]]!==false;});
+    TG.forEach(function(x){ tgState[x[0]]=!allOn; }); saveTg(); renderTg();
+  });
+  row.appendChild(all);
+}
+async function doLocal(quick){
+  var src=$("src").value.trim(); if(!src){ status(T.need); return; }
+  var sty=Object.assign({},STYLES[$("style").value]||STYLES["1"],{opt:quick===true?null:getOpts()});
+  TL=detectLang(src); busy(true); beginScan(src);
+  try{
+    await wait(quick===true?150:1100);
+    var r=localRewrite(src,gradeNum(),sty,TL); show(r.text,src);
+    status(T.done+": "+r.log.cl+" "+T.cl+", "+r.log.sw+" "+T.sw+", "+r.log.sp+" "+T.sp+", "+r.log.dr+" "+T.dr+", "+r.log.dd+" "+T.dd+", "+r.log.mg+" "+T.mg+", "+r.log.fx+" "+T.fx+". "+(r.log.left?T.residBad.replace("{n}",r.log.left):T.residOk));
+  }finally{ endScan(); busy(false); }
+}
+$("runLocal").addEventListener("click",function(){ doLocal(); });
+$("quickBtn").addEventListener("click",function(){ doLocal(true); });
+$("clear").addEventListener("click",function(){ $("src").value=""; last=""; $("out").textContent=T.empty; $("diff").textContent=""; $("hl").textContent=""; $("lg3").textContent=""; $("meterP").hidden=true; $("check").textContent=""; status(""); });
+$("copy").addEventListener("click",async function(){
+  var t=curText();
+  try{ await navigator.clipboard.writeText(t); status(T.copied); }
+  catch(e){ var r=document.createRange(); r.selectNodeContents($("out")); var s=getSelection(); s.removeAllRanges(); s.addRange(r); try{document.execCommand("copy");status(T.copied);}catch(_){status(T.copyfail);} }
+});
+$("openw").addEventListener("click",openWin);
+
+/* ---------- הגדרות, הסכמה, מסמכים, נגישות, התחברות ---------- */
+var CFG={GA_ID:"",EMAIL:"",BUSINESS:"",PHONE:"",CITY:"",ACC_NAME:"",UPDATED:"2.12.2026",TERMS_V:"1",FB:{apiKey:"",authDomain:"",projectId:"",appId:""}};
+function ph(v,label){ return v?esc(v):"[יש להשלים: "+label+"]"; }
+function em(){ return CFG.EMAIL?'<a href="mailto:'+esc(CFG.EMAIL)+'">'+esc(CFG.EMAIL)+'</a>':"[יש להשלים: כתובת אימייל ליצירת קשר]"; }
+var curUser=null,FB=null,termsTs=null,gaOn=false;
+
+/* --- הסכמה לקוקיז ואנליטיקס --- */
+var CK="hz_consent",YEAR=365*864e5;
+function getConsent(){ try{ var c=JSON.parse(localStorage.getItem(CK)||"null"); if(c&&Date.now()-Date.parse(c.t)<YEAR) return c; }catch(e){} return null; }
+function loadGA(){
+  if(gaOn||!CFG.GA_ID||!/^G-[A-Z0-9]+$/i.test(CFG.GA_ID)) return;
+  gaOn=true;
+  var s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(CFG.GA_ID); document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){ window.dataLayer.push(arguments); };
+  window.gtag("js",new Date()); window.gtag("config",CFG.GA_ID,{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+function applyConsent(c){
+  $("ck").hidden=!!c; document.body.classList.toggle("ck-open",!c);
+  if(!c) setTimeout(function(){ document.documentElement.style.setProperty("--ckh",$("ck").offsetHeight+"px"); },0);
+  if(c&&c.analytics) loadGA();
+  else if(gaOn&&CFG.GA_ID){
+    window["ga-disable-"+CFG.GA_ID]=true;
+    document.cookie.split(";").forEach(function(k){ var n=k.split("=")[0].trim(); if(/^_ga/.test(n)) document.cookie=n+"=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/"; });
+  }
+}
+function setConsent(an){
+  var c={t:new Date().toISOString(),analytics:!!an,v:1};
+  try{ localStorage.setItem(CK,JSON.stringify(c)); }catch(e){}
+  applyConsent(c); return c;
+}
+$("ckAll").addEventListener("click",function(){ setConsent(true); });
+$("ckNec").addEventListener("click",function(){ setConsent(false); });
+function openCk(){ var c=getConsent(); $("ckAn").checked=!!(c&&c.analytics); $("ckD").showModal(); }
+$("ckSet").addEventListener("click",openCk); $("f_ckset").addEventListener("click",openCk);
+$("ckSave").addEventListener("click",function(){ setConsent($("ckAn").checked); $("ckD").close(); });
+$("ckClose").addEventListener("click",function(){ $("ckD").close(); });
+
+/* --- מסמכים משפטיים (טיוטות בעברית) --- */
+var DOCS={
+terms:{t:"תנאי שימוש וכתב ויתור",h:function(){ return `
+<h3>1. מהו השירות</h3><p>"כותב כמו תלמיד" (להלן: "השירות") הוא כלי לעריכה, ניסוח וליטוש של טקסטים. הוא מנקה טקסט לפי כללים, למשל מחליף מילים רשמיות, שובר משפטים ארוכים ומסיר סימני עיצוב, ומציג אומדנים לגבי הטקסט. השירות נועד לעריכה וליטוש בלבד.</p>
+<h3>2. שימוש מותר ואסור</h3><ul><li>השירות מיועד לעריכת טקסטים שהמשתמש/ת כתבו בעצמם או שיש להם זכות להשתמש בהם.</li><li>אסור להשתמש בשירות להונאה אקדמית, כלומר להגשת עבודה בניגוד לכללי מוסד הלימוד, להעתקה, להתחזות או לעקיפת הנחיות של מורה או מוסד לימוד. באחריות המשתמש/ת לבדוק מה מותר לפי הכללים במוסד שלהם.</li><li>אסור להשתמש בשירות להפרת זכויות יוצרים או זכויות של אחרים, או לכל מטרה בלתי חוקית.</li></ul>
+<h3>3. אין הבטחה לתוצאות</h3><p>השירות אינו מבטיח שטקסט יזוהה או לא יזוהה ככתוב בבינה מלאכותית על ידי כלי כלשהו, ואינו מבטיח ציון או כל תוצאה אחרת. המדדים "סיכון AI" ו"נאמנות לעובדות" הם אומדנים פנימיים של האתר, מבוססי כללים פשוטים, ולא תוצאה של גלאי אמיתי או של בדיקה עובדתית.</p>
+<h3>4. אחריות על התוכן</h3><p>האחריות המלאה על הטקסט, על בדיקת התוצאה מול המקור ועל כל שימוש בה היא של המשתמש/ת. הכללים עלולים לשנות ניסוח או לפספס שינוי במשמעות, ולכן יש לעבור על כל תוצאה לפני שימוש.</p>
+<h3>5. חשבון משתמש</h3><p>כשההרשמה פעילה אפשר להירשם עם חשבון Google או עם אימייל וסיסמה. המשתמש/ת אחראים לשמור על פרטי הכניסה שלהם. אפשר למחוק את החשבון בכל עת מתוך האתר.</p>
+<h3>6. פרטיות</h3><p>הטקסטים שמודבקים בשירות מעובדים בדפדפן, לא נשלחים לשרת ולא נשמרים במסד נתונים. פירוט במדיניות הפרטיות.</p>
+<h3>7. קניין רוחני</h3><p>הטקסטים של המשתמש/ת נשארים שלהם. הזכויות בקוד, בעיצוב ובשם השירות שמורות למפעיל השירות.</p>
+<h3>8. הגבלת אחריות</h3><p>השירות ניתן "כמות שהוא", ללא התחייבות לזמינות רציפה או לדיוק. במידה שהדין מאפשר, המפעיל לא יישא באחריות לנזק הנובע מהשימוש בשירות או מהסתמכות על תוצאותיו. אין באמור כדי לפגוע בזכויות שאינן ניתנות להתנאה לפי דין.</p>
+<h3>9. שינויים בתנאים</h3><p>ייתכן שהתנאים יעודכנו. הגרסה העדכנית תפורסם באתר עם תאריך העדכון.</p>
+<h3>10. דין וסמכות שיפוט</h3><p>על התנאים יחולו דיני מדינת ישראל, וסמכות השיפוט נתונה לבתי המשפט המוסמכים ב${ph(CFG.CITY,"עיר")}, בכפוף לכל דין שאינו ניתן להתנאה.</p>
+<h3>11. יצירת קשר</h3><p>${ph(CFG.BUSINESS,"שם העסק או המפעיל")}. ${em()}</p>`; }},
+privacy:{t:"מדיניות פרטיות",h:function(){ return `
+<h3>1. העיקרון המרכזי</h3><p>הטקסטים שמודבקים לבדיקה או לניקוי לא נשמרים. העיבוד קורה בזיכרון הדפדפן בלבד, לא נשלח לשרת, לא נשמר במסד נתונים ונמחק כשסוגרים או מרעננים את הדף.</p>
+<h3>2. מה נשמר במכשיר שלך</h3><p>בדפדפן (localStorage) נשמרים בלבד: העדפות תצוגה והגדרות נגישות, בחירות הניקוי, בחירת הקוקיז עם חותמת זמן, וסימן שהתחברת. רשימת הניסיונות האחרונים שומרת כברירת מחדל סטטיסטיקה בלבד (תאריך וציונים) ובלי הטקסט. אם הפעלת שמירת טקסט, הוא נשמר במכשיר שלך בלבד ואפשר למחוק אותו בכל רגע.</p>
+<h3>3. חשבון משתמש (כשההרשמה פעילה)</h3><p>נאסף רק מה שנחוץ להפעלת החשבון: כתובת אימייל, שם תצוגה (אם הגיע מ-Google), מזהה משתמש (UID), תאריך הרשמה והתחברות אחרונה, סטטוס מנוי או שימוש, חותמת זמן של אישור התנאים והעדפת קבלת מיילים. לא נאסוף ולא נשמור את הטקסטים שלך, מספר טלפון או כתובת מגורים.</p>
+<p>סיסמאות לא נשמרות על ידינו. כשנרשמים עם אימייל וסיסמה, ספק האימות (Firebase Authentication של Google) מאחסן אותן באופן מוצפן.</p>
+<h3>4. למה אנחנו משתמשים במידע</h3><p>להפעלת החשבון והכניסה, לאבטחה, לתמיכה, למניעת ניצול לרעה ולעמידה בדרישות הדין. ההרשמה היא בהסכמה, ואפשר למחוק את החשבון בכל עת.</p>
+<h3>5. מיילים</h3><p>האתר שולח רק מיילים הכרחיים, כמו אימות כתובת ואיפוס סיסמה. לא נשלח דברי פרסומת ללא הסכמה מפורשת ונפרדת מראש, ובכל מייל כזה תהיה אפשרות הסרה בלחיצה, בהתאם לסעיף 30א לחוק התקשורת (בזק ושידורים). בחשבון אפשר לבקש שלא יישלחו מיילים מעבר להכרחיים.</p>
+<h3>6. צדדים שלישיים</h3><ul><li><b>Google Fonts:</b> טעינת הגופן Heebo. בעת טעינת הדף נשלחת בקשה לשרתי Google שכוללת כתובת IP.</li><li><b>Google Analytics 4:</b> מדידה מצרפית של שימוש. מופעל רק אם הופעל באתר וניתנה הסכמה בבאנר הקוקיז.</li><li><b>Firebase Authentication ו-Cloud Firestore (Google):</b> הרשמה, כניסה ושמירת פרטי החשבון הבסיסיים, רק כשההרשמה פעילה ואחרי שבחרת להתחבר.</li><li><b>ספק סליקה:</b> ייכלל רק אם יוצעו מסלולים בתשלום, ולא נשמור פרטי כרטיס אשראי.</li></ul><p>ספקים אלה עשויים לעבד מידע גם מחוץ לישראל.</p>
+<h3>7. אבטחת מידע</h3><p>האתר נטען בהצפנה (HTTPS) כשהוא מתארח באתר מאובטח, והגישה לנתוני החשבון מוגבלת בכללי אבטחה כך שכל משתמש/ת רואים רק את הנתונים שלהם.</p>
+<h3>8. הזכויות שלך</h3><p>לפי חוק הגנת הפרטיות, התשמ"א-1981, אפשר לבקש לעיין במידע שנשמר עליך, לתקן אותו או למחוק אותו. מחיקת חשבון ונתונים אפשרית ישירות מתוך האתר, או בפנייה: ${em()}.</p>
+<h3>9. בני נוער</h3><p>מי שמתחת לגיל 18 מתבקש להירשם ולהשתמש בשירות בידיעת הורה או אפוטרופוס.</p>
+<h3>10. שינויים ויצירת קשר</h3><p>עדכונים יפורסמו כאן עם תאריך. ${ph(CFG.BUSINESS,"שם העסק או המפעיל")}. ${em()}</p>`; }},
+cookies:{t:"מדיניות קוקיז",h:function(){ return `
+<h3>מה זה</h3><p>האתר משתמש באחסון בדפדפן (localStorage וקוקיז) לשני דברים: הכרחי לתפעול, ומדידת שימוש רק אם אישרת.</p>
+<h3>מה נשמר</h3><table><tr><th>שם</th><th>סוג</th><th>מטרה</th><th>משך</th></tr>
+<tr><td>hz_consent</td><td>הכרחי</td><td>זכירת בחירת הקוקיז וחותמת הזמן שלה</td><td>עד 12 חודשים</td></tr>
+<tr><td>hz_theme, hz_tg, hz_a11y</td><td>הכרחי</td><td>מצב כהה או בהיר, בחירות ניקוי והגדרות נגישות</td><td>עד שימחקו</td></tr>
+<tr><td>hz_hist, hz_histtext</td><td>הכרחי</td><td>ניסיונות אחרונים (סטטיסטיקה, והטקסט רק אם הופעלה שמירתו)</td><td>עד שימחקו</td></tr>
+<tr><td>hz_authed, אחסון של Firebase</td><td>הכרחי</td><td>שמירה על חיבור לחשבון, רק למי שהתחבר</td><td>עד יציאה מהחשבון</td></tr>
+<tr><td>_ga, _ga_*</td><td>אנליטיקס</td><td>מדידת שימוש מצרפית. נטענים רק אחרי הסכמה, ורק אם הופעל אנליטיקס</td><td>עד שנתיים</td></tr></table>
+<h3>איך משנים או מבטלים הסכמה</h3><p>בתחתית כל עמוד יש קישור "הגדרות קוקיז". אפשר לבטל את האנליטיקס בכל רגע, ואז ייעצרו המדידה והקוקיז של אנליטיקס יימחקו. אפשר גם למחוק את נתוני האתר דרך הגדרות הדפדפן.</p>
+<h3>תוקף ההסכמה</h3><p>נבקש הסכמה מחדש אחרי 12 חודשים, או אם השימוש בקוקיז ישתנה.</p>`; }},
+refund:{t:"מדיניות ביטולים והחזרות",h:function(){ return `
+<p>כיום השירות ניתן ללא תשלום. המדיניות הזו תחול אם וכאשר יוצעו מסלולים בתשלום.</p>
+<h3>ביטול עסקה</h3><p>אפשר לבטל עסקה שנעשתה מרחוק תוך 14 ימים מיום עשיית העסקה או מיום קבלת המסמך שמפרט את פרטי העסקה, לפי המאוחר מביניהם, בהתאם לחוק הגנת הצרכן, התשמ"א-1981. בביטול כזה ייתכנו דמי ביטול בשיעור של עד 5% ממחיר העסקה או 100 ש"ח, לפי הנמוך מביניהם, וההחזר יינתן בתוך 14 ימים מקבלת הודעת הביטול.</p>
+<h3>ביטול מנוי מתחדש</h3><p>אפשר לבטל מנוי מתחדש באותו אופן שבו נרשמת, בלחיצה אחת באזור החשבון. הביטול ייכנס לתוקף בסוף תקופת החיוב הנוכחית, אלא אם נקבע אחרת.</p>
+<h3>תקלה טכנית</h3><p>אם התשלום בוצע ולא ניתן היה להשתמש בשירות בגלל תקלה טכנית שלא טופלה, תהיה אפשרות להחזר כספי יחסי. פנייה: ${em()}.</p>
+<h3>פרטים נוספים</h3><p>${ph(CFG.BUSINESS,"שם העסק")}. אין במסמך כדי לפגוע בזכויות שאינן ניתנות להתנאה לפי דין.</p>`; }},
+a11y:{t:"הצהרת נגישות",h:function(){ return `
+<h3>המחויבות שלנו</h3><p>אנחנו רוצים שכל אחד ואחת יוכלו להשתמש באתר. המטרה היא להתאים אותו לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 (רמה AA, המבוסס על הנחיות WCAG). עד היום לא בוצעה בדיקת נגישות חיצונית מקצועית, ולכן אי אפשר להצהיר על התאמה מלאה.</p>
+<h3>מה כבר קיים</h3><ul><li>תפריט נגישות צף: הגדלה והקטנת טקסט, ניגודיות גבוהה, הדגשת קישורים, עצירת אנימציות ואיפוס.</li><li>ניווט מלא במקלדת עם סימון מיקום ברור, וקישור "דלג לתוכן".</li><li>תוויות לשדות ולכפתורים, והתאמה לקוראי מסך.</li><li>תמיכה בעברית מימין לשמאל ובאנגלית משמאל לימין.</li><li>כיבוד ההגדרה של מערכת ההפעלה להפחתת תנועה.</li></ul>
+<h3>מגבלות ידועות</h3><ul><li>כרטיס השיתוף הוא תמונה שנוצרת בדפדפן, ואין לה תיאור טקסטואלי מלא.</li><li>האפקטים התלת-ממדיים עשויים להפריע לחלק מהמשתמשים. אפשר לכבות אותם בתפריט הנגישות בעזרת "עצירת אנימציות".</li></ul>
+<h3>נתקלת בבעיה?</h3><p>אפשר לפנות אלינו ונטפל בהקדם: רכז/ת נגישות: ${ph(CFG.ACC_NAME,"שם")}, ${em()}, טלפון: ${ph(CFG.PHONE,"טלפון")}.</p>
+<p>ההצהרה עודכנה: ${esc(CFG.UPDATED)}.</p>`; }}
+};
+function openDoc(k){ var d=DOCS[k]; if(!d) return; $("docT").textContent=d.t; $("docB").innerHTML=d.h(); $("docMeta").textContent=T.docMeta.replace("{d}",CFG.UPDATED); $("docD").showModal(); $("docD").scrollTop=0; }
+document.addEventListener("click",function(ev){ var b=ev.target.closest&&ev.target.closest("[data-doc]"); if(b) openDoc(b.getAttribute("data-doc")); });
+$("docX").addEventListener("click",function(){ $("docD").close(); });
+
+/* --- היסטוריה: ברירת מחדל בלי טקסט --- */
+function histTextOn(){ try{ return localStorage.getItem("hz_histtext")==="1"; }catch(e){ return false; } }
+function scrubHist(){ try{ var a=JSON.parse(localStorage.getItem("hz_hist")||"[]").map(function(e){ e.src=""; e.out=""; return e; }); localStorage.setItem("hz_hist",JSON.stringify(a)); }catch(e){} }
+$("histText").addEventListener("change",function(){ try{ localStorage.setItem("hz_histtext",this.checked?"1":"0"); }catch(e){} if(!this.checked) scrubHist(); renderHist(); });
+if(!histTextOn()) scrubHist();
+
+/* --- נגישות --- */
+var A11="hz_a11y",a11={z:1,hc:false,lk:false,na:false};
+try{ Object.assign(a11,JSON.parse(localStorage.getItem(A11)||"{}")); }catch(e){}
+function applyA(){
+  var h=document.documentElement; h.style.setProperty("--tz",a11.z);
+  h.classList.toggle("hc",!!a11.hc); h.classList.toggle("lk",!!a11.lk); h.classList.toggle("na",!!a11.na);
+  $("a11yHc").setAttribute("aria-pressed",!!a11.hc); $("a11yLk").setAttribute("aria-pressed",!!a11.lk); $("a11yNa").setAttribute("aria-pressed",!!a11.na);
+  try{ localStorage.setItem(A11,JSON.stringify(a11)); }catch(e){}
+}
+function toggleA(open){ $("a11yP").hidden=!open; $("a11yBtn").setAttribute("aria-expanded",open); if(open) $("a11yX").focus(); else $("a11yBtn").focus(); }
+$("a11yBtn").addEventListener("click",function(){ toggleA($("a11yP").hidden); });
+$("a11yX").addEventListener("click",function(){ toggleA(false); });
+$("a11yInc").addEventListener("click",function(){ a11.z=Math.min(1.6,+(a11.z+.15).toFixed(2)); applyA(); });
+$("a11yDec").addEventListener("click",function(){ a11.z=Math.max(.85,+(a11.z-.15).toFixed(2)); applyA(); });
+$("a11yHc").addEventListener("click",function(){ a11.hc=!a11.hc; applyA(); });
+$("a11yLk").addEventListener("click",function(){ a11.lk=!a11.lk; applyA(); });
+$("a11yNa").addEventListener("click",function(){ a11.na=!a11.na; applyA(); });
+$("a11yRs").addEventListener("click",function(){ a11={z:1,hc:false,lk:false,na:false}; applyA(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("a11yP").hidden) toggleA(false); });
+
+/* --- הרשמה וכניסה (Firebase). דורש הגדרה ב-CFG.FB ואירוח בדומיין מורשה --- */
+function authMsg(m){ $("authSt").textContent=m||""; }
+function buildCon(){
+  var c=$("authCon"); c.textContent="";
+  c.appendChild(document.createTextNode(T.authC0));
+  [["terms",T.fTerms],["privacy",T.fPriv],["cookies",T.fCook]].forEach(function(p,i){
+    var b=document.createElement("button"); b.type="button"; b.className="lnk"; b.textContent=p[1];
+    b.addEventListener("click",function(ev){ ev.preventDefault(); openDoc(p[0]); }); c.appendChild(b);
+    if(i===0) c.appendChild(document.createTextNode(", ")); else if(i===1) c.appendChild(document.createTextNode(T.authAnd));
+  });
+}
+function okChecked(){ return $("authOk").checked; }
+function syncAuthBtns(){ var on=okChecked(); ["authG","authReg","authIn"].forEach(function(id){ $(id).disabled=!on; }); }
+$("authOk").addEventListener("change",function(){ if(this.checked) termsTs=new Date().toISOString(); else termsTs=null; syncAuthBtns(); });
+async function fbInit(){
+  if(FB) return FB;
+  if(!CFG.FB||!CFG.FB.apiKey) throw new Error("noconf");
+  var b="https://www.gstatic.com/firebasejs/10.12.5/";
+  var A=await import(b+"firebase-app.js"),U=await import(b+"firebase-auth.js"),S=await import(b+"firebase-firestore.js");
+  var app=A.initializeApp(CFG.FB),auth=U.getAuth(app); auth.languageCode=L;
+  FB={U:U,S:S,auth:auth,db:S.getFirestore(app)};
+  U.onAuthStateChanged(auth,function(u){ curUser=u; try{ localStorage.setItem("hz_authed",u?"1":"0"); }catch(e){} applyUi(); });
+  return FB;
+}
+async function saveUser(u){
+  var S=FB.S,ref=S.doc(FB.db,"users",u.uid),snap=await S.getDoc(ref),now=S.serverTimestamp();
+  var d={email:u.email||"",displayName:u.displayName||"",lastLoginAt:now};
+  if(!snap.exists()){ d.createdAt=now; d.plan="free"; d.emailsOptOut=false; d.termsAcceptedAt=termsTs||new Date().toISOString(); d.termsVersion=CFG.TERMS_V; }
+  await S.setDoc(ref,d,{merge:true});
+  try{ localStorage.setItem("hz_terms",JSON.stringify({t:d.termsAcceptedAt||termsTs,v:CFG.TERMS_V})); }catch(e){}
+  if(typeof window.HZ_ON_TERMS==="function") window.HZ_ON_TERMS({uid:u.uid,termsAcceptedAt:d.termsAcceptedAt||termsTs,termsVersion:CFG.TERMS_V});
+}
+function authErr(e){
+  var c=(e&&e.code)||"";
+  if(e&&e.message==="noconf") return authMsg(T.authNoCfg);
+  if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request") return authMsg("");
+  var map={"auth/email-already-in-use":T.authE1,"auth/weak-password":T.authE2,"auth/invalid-credential":T.authE3,"auth/invalid-email":T.authE3,"auth/requires-recent-login":T.authE4,"auth/popup-blocked":T.authE5};
+  authMsg(map[c]||(T.authErr+(c?" ("+c+")":"")));
+}
+async function doGoogle(){
+  if(!okChecked()) return authMsg(T.authNeedOk);
+  try{ await fbInit(); var r=await FB.U.signInWithPopup(FB.auth,new FB.U.GoogleAuthProvider()); await saveUser(r.user); authMsg(T.authWelcome); }catch(e){ authErr(e); }
+}
+async function doReg(){
+  if(!okChecked()) return authMsg(T.authNeedOk);
+  var em1=$("authEm").value.trim(),pw=$("authPw").value;
+  if(!em1||pw.length<8) return authMsg(T.authE2);
+  try{ await fbInit(); var r=await FB.U.createUserWithEmailAndPassword(FB.auth,em1,pw); await FB.U.sendEmailVerification(r.user); await saveUser(r.user); curUser=r.user; applyUi(); authMsg(T.authSent); }catch(e){ authErr(e); }
+}
+async function doLogin(){
+  if(!okChecked()) return authMsg(T.authNeedOk);
+  try{ await fbInit(); var r=await FB.U.signInWithEmailAndPassword(FB.auth,$("authEm").value.trim(),$("authPw").value); await saveUser(r.user); authMsg(T.authWelcome); }catch(e){ authErr(e); }
+}
+async function doDelete(){
+  if(!curUser||!confirm(T.authConfirm)) return;
+  try{ await FB.S.deleteDoc(FB.S.doc(FB.db,"users",curUser.uid)); await curUser.delete(); curUser=null; authMsg(T.authDeleted); applyUi(); }catch(e){ authErr(e); }
+}
+$("authG").addEventListener("click",doGoogle); $("authReg").addEventListener("click",doReg); $("authIn").addEventListener("click",doLogin);
+$("authResend").addEventListener("click",async function(){ try{ await FB.U.sendEmailVerification(curUser); authMsg(T.authSent); }catch(e){ authErr(e); } });
+$("authUndo").addEventListener("click",doDelete); $("authDel").addEventListener("click",doDelete);
+$("authOut").addEventListener("click",async function(){ try{ await FB.U.signOut(FB.auth); authMsg(""); }catch(e){ authErr(e); } });
+$("authOpt").addEventListener("change",async function(){ try{ await FB.S.updateDoc(FB.S.doc(FB.db,"users",curUser.uid),{emailsOptOut:this.checked}); authMsg(T.authSaved); }catch(e){ authErr(e); } });
+$("authBtn").addEventListener("click",function(){ $("authD").showModal(); syncAuthBtns(); });
+$("authX").addEventListener("click",function(){ $("authD").close(); });
+function acctView(){
+  var on=!!curUser; $("authForm").hidden=on; $("authAcct").hidden=!on;
+  if(on){
+    $("authWho").textContent=(curUser.displayName?curUser.displayName+" | ":"")+(curUser.email||"");
+    $("authVer").textContent=curUser.emailVerified?T.authVerOk:T.authVerNo;
+    $("authResend").hidden=!!curUser.emailVerified;
+    $("authUndo").hidden=!!curUser.emailVerified;
+    FB.S.getDoc(FB.S.doc(FB.db,"users",curUser.uid)).then(function(s){ $("authOpt").checked=!!(s.exists()&&s.data().emailsOptOut); }).catch(function(){});
+  }
+}
+function applyUi(){
+  $("out").setAttribute("aria-label",T.tab1); $("gradeFree").setAttribute("aria-label",T.gph);
+  $("a11yBtn").setAttribute("aria-label",T.a11yT); $("a11yBtn").title=T.a11yT;
+  buildCon(); $("histText").checked=histTextOn();
+  $("authBtn").textContent=curUser?(curUser.displayName||curUser.email||T.authBtn):T.authBtn;
+  if(FB) acctView();
+}
+
+/* --- אפקט תלת-ממדי: הלוגו מגיב לעכבר --- */
+(function(){
+  var lg=$("lgi"),box=$("logo3d"); if(!lg||!box) return;
+  function ok(){ return !matchMedia("(prefers-reduced-motion:reduce)").matches&&!document.documentElement.classList.contains("na"); }
+  addEventListener("pointermove",function(e){
+    if(!ok()||e.pointerType==="touch") return;
+    var r=box.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var dx=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth/2))),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/(innerHeight/2)));
+    lg.style.transform="rotateX("+(-dy*18).toFixed(1)+"deg) rotateY("+(dx*22).toFixed(1)+"deg)";
+  });
+  document.addEventListener("pointerleave",function(){ lg.style.transform=""; });
+})();
+
+/* --- אתחול הסכמה והתחברות קודמת --- */
+applyA();
+applyConsent(getConsent());
+try{ if(localStorage.getItem("hz_authed")==="1"&&CFG.FB.apiKey) fbInit().catch(function(){}); }catch(e){}
+
+document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("hz_theme");}catch(e){}})()||"dark";
+$("grade").value="12";
+applyLang("he");
+$("grade").value="12";
+})();
+</script>
+</body>
+</html>
